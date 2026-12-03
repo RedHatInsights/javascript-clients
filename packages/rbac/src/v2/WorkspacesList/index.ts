@@ -1,14 +1,10 @@
-// @ts-ignore
 import type { AxiosPromise, AxiosInstance, AxiosRequestConfig, Method } from 'axios';
-// @ts-ignore
-import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-// @ts-ignore
-import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/dist/base';
-import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/dist/configuration';
+import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/common';
+import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/common';
+import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/base';
+import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/configuration';
 
-// @ts-ignore
-import type { ProblemsProblem400, ProblemsProblem401, ProblemsProblem403, ProblemsProblem500, WorkspacesWorkspaceListResponse } from '../types';
+import type { ProblemsProblem400, ProblemsProblem401, ProblemsProblem403, ProblemsProblem500, ProblemsProblem503, WorkspacesWorkspaceListResponse } from '../types';
 
 
 export type WorkspacesListParams = {
@@ -73,7 +69,7 @@ const isWorkspacesListObjectParams = (params: [WorkspacesListParams] | unknown[]
   return false
 }
 /**
-* List workspaces in a tenant
+* List workspaces in a tenant. Uses offset pagination (`limit`, `offset`). Max limit 3000.
 * @summary List workspaces in a tenant
 * @param {WorkspacesListParams} config with all available params.
 * @param {*} [options] Override http request option.

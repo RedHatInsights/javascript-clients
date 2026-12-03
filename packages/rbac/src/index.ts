@@ -48,6 +48,12 @@ export { default as listRoles, type ListRolesReturnType } from './ListRoles'
 
 export { default as listRolesForGroup, type ListRolesForGroupReturnType } from './ListRolesForGroup'
 
+export { default as optInEligibility, type OptInEligibilityReturnType } from './OptInEligibility'
+
+export { default as optInStatus, type OptInStatusReturnType } from './OptInStatus'
+
+export { default as optInUpdate, type OptInUpdateReturnType } from './OptInUpdate'
+
 export { default as patchCrossAccountRequest, type PatchCrossAccountRequestReturnType } from './PatchCrossAccountRequest'
 
 export { default as patchRole, type PatchRoleReturnType } from './PatchRole'

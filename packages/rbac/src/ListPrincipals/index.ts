@@ -1,13 +1,9 @@
-// @ts-ignore
 import type { AxiosPromise, AxiosInstance, AxiosRequestConfig, Method } from 'axios';
-// @ts-ignore
-import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-// @ts-ignore
-import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/dist/base';
-import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/dist/configuration';
+import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/common';
+import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/common';
+import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/base';
+import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/configuration';
 
-// @ts-ignore
 import type { Error403, ListPrincipals200Response } from '../types';
 
 
@@ -61,7 +57,7 @@ export type ListPrincipalsParams = {
   */
   adminOnly?: boolean,
   /**
-  * Parameter for ordering principals by value. For inverse ordering, supply \'-\' before the param value, such as: ?order_by=-username. All options work for type of service-account principal, only username works for a user based principal.
+  * Parameter for ordering principals by value. For inverse ordering, supply \'-\' before the param value, such as: ?order_by=-username. All options work for type of service-account principal, only username works for a user based principal. Service accounts which are not Service Access Tokens have no expiry, so they sort after every expiring one when ordering by time_expires ascending.
   * @type { ListPrincipalsOrderByEnum }
   * @memberof ListPrincipalsApi
   */
@@ -136,7 +132,8 @@ export const ListPrincipalsOrderByEnum = {
     Owner: 'owner',
     Description: 'description',
     ClientId: 'clientId',
-    TimeCreated: 'time_created'
+    TimeCreated: 'time_created',
+    TimeExpires: 'time_expires'
 } as const;
 export type ListPrincipalsOrderByEnum = typeof ListPrincipalsOrderByEnum[keyof typeof ListPrincipalsOrderByEnum];
 /**
