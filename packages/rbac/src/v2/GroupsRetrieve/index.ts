@@ -33,7 +33,7 @@ const isGroupsRetrieveObjectParams = (params: [GroupsRetrieveParams] | unknown[]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const groupsRetrieveParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsRetrieveParams] | [string, AxiosRequestConfig])) => {
+export const groupsRetrieveParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsRetrieveParams] | [string, AxiosRequestConfig?])) => {
     const params = isGroupsRetrieveObjectParams(config) ? config[0] : ['uuid', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GroupsRetrieveParams;
     const { uuid, options = {} } = params;
     const localVarPath = `/groups/{uuid}/`

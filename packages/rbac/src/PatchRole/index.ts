@@ -39,7 +39,7 @@ const isPatchRoleObjectParams = (params: [PatchRoleParams] | unknown[]): params 
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const patchRoleParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PatchRoleParams] | [string, RolePatch, AxiosRequestConfig])) => {
+export const patchRoleParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PatchRoleParams] | [string, RolePatch?, AxiosRequestConfig?])) => {
     const params = isPatchRoleObjectParams(config) ? config[0] : ['uuid', 'rolePatch', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as PatchRoleParams;
     const { uuid, rolePatch, options = {} } = params;
     const localVarPath = `/roles/{uuid}/`

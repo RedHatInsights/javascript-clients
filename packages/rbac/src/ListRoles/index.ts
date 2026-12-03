@@ -144,7 +144,7 @@ const isListRolesObjectParams = (params: [ListRolesParams] | unknown[]): params 
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const listRolesParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ListRolesParams] | [number, number, string, boolean, string, ListRolesNameMatchEnum, ListRolesScopeEnum, ListRolesOrderByEnum, Array<ListRolesAddFieldsEnum>, string, string, string, string, AxiosRequestConfig])) => {
+export const listRolesParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ListRolesParams] | [number?, number?, string?, boolean?, string?, ListRolesNameMatchEnum?, ListRolesScopeEnum?, ListRolesOrderByEnum?, Array<ListRolesAddFieldsEnum>?, string?, string?, string?, string?, AxiosRequestConfig?])) => {
     const params = isListRolesObjectParams(config) ? config[0] : ['limit', 'offset', 'name', 'system', 'displayName', 'nameMatch', 'scope', 'orderBy', 'addFields', 'username', 'application', 'permission', 'externalTenant', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as ListRolesParams;
     const { limit, offset, name, system, displayName, nameMatch, scope, orderBy, addFields, username, application, permission, externalTenant, options = {} } = params;
     const localVarPath = `/roles/`;

@@ -33,7 +33,7 @@ const isGroupsCreateObjectParams = (params: [GroupsCreateParams] | unknown[]): p
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const groupsCreateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsCreateParams] | [GroupsGroupInput, AxiosRequestConfig])) => {
+export const groupsCreateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsCreateParams] | [GroupsGroupInput, AxiosRequestConfig?])) => {
     const params = isGroupsCreateObjectParams(config) ? config[0] : ['groupsGroupInput', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GroupsCreateParams;
     const { groupsGroupInput, options = {} } = params;
     const localVarPath = `/groups/`;

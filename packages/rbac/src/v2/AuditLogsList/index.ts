@@ -87,7 +87,7 @@ const isAuditLogsListObjectParams = (params: [AuditLogsListParams] | unknown[]):
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const auditLogsListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([AuditLogsListParams] | [number, string, string, AuditLogResourceType, string, AuditLogAction, string, string, string, string, AxiosRequestConfig])) => {
+export const auditLogsListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([AuditLogsListParams] | [number?, string?, string?, AuditLogResourceType?, string?, AuditLogAction?, string?, string?, string?, string?, AxiosRequestConfig?])) => {
     const params = isAuditLogsListObjectParams(config) ? config[0] : ['limit', 'cursor', 'principalUsername', 'resourceType', 'resourceId', 'action', 'createdAfter', 'createdBefore', 'fields', 'orderBy', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as AuditLogsListParams;
     const { limit, cursor, principalUsername, resourceType, resourceId, action, createdAfter, createdBefore, fields, orderBy, options = {} } = params;
     const localVarPath = `/auditlogs/`;

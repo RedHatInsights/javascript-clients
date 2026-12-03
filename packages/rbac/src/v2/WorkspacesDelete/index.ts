@@ -33,7 +33,7 @@ const isWorkspacesDeleteObjectParams = (params: [WorkspacesDeleteParams] | unkno
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const workspacesDeleteParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesDeleteParams] | [string, AxiosRequestConfig])) => {
+export const workspacesDeleteParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesDeleteParams] | [string, AxiosRequestConfig?])) => {
     const params = isWorkspacesDeleteObjectParams(config) ? config[0] : ['id', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as WorkspacesDeleteParams;
     const { id, options = {} } = params;
     const localVarPath = `/workspaces/{id}/`

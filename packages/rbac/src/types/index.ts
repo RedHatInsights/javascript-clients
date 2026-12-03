@@ -965,34 +965,9 @@ export interface GroupPrincipalIn {
 /**
  *
  * @export
- * @interface GroupPrincipalInPrincipalsInner
+ * @type GroupPrincipalInPrincipalsInner
  */
-export interface GroupPrincipalInPrincipalsInner {
-    /**
-     *
-     * @type {string}
-     * @memberof GroupPrincipalInPrincipalsInner
-     */
-    'username': string;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupPrincipalInPrincipalsInner
-     */
-    'type': GroupPrincipalInPrincipalsInnerTypeEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupPrincipalInPrincipalsInner
-     */
-    'clientId': string;
-}
-
-export const GroupPrincipalInPrincipalsInnerTypeEnum = {
-    ServiceAccount: 'service-account'
-} as const;
-
-export type GroupPrincipalInPrincipalsInnerTypeEnum = typeof GroupPrincipalInPrincipalsInnerTypeEnum[keyof typeof GroupPrincipalInPrincipalsInnerTypeEnum];
+export type GroupPrincipalInPrincipalsInner = PrincipalIn | ServiceAccountIn;
 
 /**
  *
@@ -1165,34 +1140,10 @@ export interface ModelError {
 /**
  *
  * @export
- * @interface OptInEligibility200Response
+ * @type OptInEligibility200Response
  */
-export interface OptInEligibility200Response {
-    /**
-     *
-     * @type {boolean}
-     * @memberof OptInEligibility200Response
-     */
-    'eligible': boolean;
-    /**
-     *
-     * @type {boolean}
-     * @memberof OptInEligibility200Response
-     */
-    'bootstrapped': boolean;
-    /**
-     *
-     * @type {Array<OptInIneligibleRole>}
-     * @memberof OptInEligibility200Response
-     */
-    'ineligible_custom_roles': Array<OptInIneligibleRole>;
-    /**
-     *
-     * @type {Array<OptInIneligibleGroup>}
-     * @memberof OptInEligibility200Response
-     */
-    'ineligible_groups': Array<OptInIneligibleGroup>;
-}
+export type OptInEligibility200Response = OptInEligibleResponse | OptInIneligibleResponse;
+
 /**
  *
  * @export

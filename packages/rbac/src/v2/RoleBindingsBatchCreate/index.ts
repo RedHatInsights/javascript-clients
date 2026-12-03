@@ -39,7 +39,7 @@ const isRoleBindingsBatchCreateObjectParams = (params: [RoleBindingsBatchCreateP
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const roleBindingsBatchCreateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RoleBindingsBatchCreateParams] | [RoleBindingsBatchCreateRoleBindingsRequest, string, AxiosRequestConfig])) => {
+export const roleBindingsBatchCreateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RoleBindingsBatchCreateParams] | [RoleBindingsBatchCreateRoleBindingsRequest, string?, AxiosRequestConfig?])) => {
     const params = isRoleBindingsBatchCreateObjectParams(config) ? config[0] : ['roleBindingsBatchCreateRoleBindingsRequest', 'fields', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as RoleBindingsBatchCreateParams;
     const { roleBindingsBatchCreateRoleBindingsRequest, fields, options = {} } = params;
     const localVarPath = `/role-bindings:batchCreate/`;

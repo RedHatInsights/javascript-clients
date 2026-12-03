@@ -39,7 +39,7 @@ const isWorkspacesMoveObjectParams = (params: [WorkspacesMoveParams] | unknown[]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const workspacesMoveParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesMoveParams] | [string, WorkspacesMoveWorkspaceRequest, AxiosRequestConfig])) => {
+export const workspacesMoveParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesMoveParams] | [string, WorkspacesMoveWorkspaceRequest, AxiosRequestConfig?])) => {
     const params = isWorkspacesMoveObjectParams(config) ? config[0] : ['id', 'workspacesMoveWorkspaceRequest', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as WorkspacesMoveParams;
     const { id, workspacesMoveWorkspaceRequest, options = {} } = params;
     const localVarPath = `/workspaces/{id}/move/`

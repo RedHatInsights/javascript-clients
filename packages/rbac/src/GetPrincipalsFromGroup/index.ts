@@ -111,7 +111,7 @@ const isGetPrincipalsFromGroupObjectParams = (params: [GetPrincipalsFromGroupPar
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const getPrincipalsFromGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetPrincipalsFromGroupParams] | [string, boolean, string, number, number, GetPrincipalsFromGroupOrderByEnum, boolean, GetPrincipalsFromGroupPrincipalTypeEnum, string, string, string, AxiosRequestConfig])) => {
+export const getPrincipalsFromGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetPrincipalsFromGroupParams] | [string, boolean?, string?, number?, number?, GetPrincipalsFromGroupOrderByEnum?, boolean?, GetPrincipalsFromGroupPrincipalTypeEnum?, string?, string?, string?, AxiosRequestConfig?])) => {
     const params = isGetPrincipalsFromGroupObjectParams(config) ? config[0] : ['uuid', 'adminOnly', 'principalUsername', 'limit', 'offset', 'orderBy', 'usernameOnly', 'principalType', 'serviceAccountClientIds', 'serviceAccountDescription', 'serviceAccountName', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GetPrincipalsFromGroupParams;
     const { uuid, adminOnly, principalUsername, limit, offset, orderBy, usernameOnly, principalType, serviceAccountClientIds, serviceAccountDescription, serviceAccountName, options = {} } = params;
     const localVarPath = `/groups/{uuid}/principals/`

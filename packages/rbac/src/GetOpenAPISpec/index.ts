@@ -16,7 +16,7 @@ export type GetOpenAPISpecReturnType = object;
 const isGetOpenAPISpecObjectParams = (params: [GetOpenAPISpecParams] | unknown[]): params is [GetOpenAPISpecParams] => {
   const l = params.length === 1
   if(l && typeof params[0] === 'object' && !Array.isArray(params[0])) {
-    return true
+    return true && Object.prototype.hasOwnProperty.call(params[0], 'options')
   }
   return false
 }
@@ -27,7 +27,7 @@ const isGetOpenAPISpecObjectParams = (params: [GetOpenAPISpecParams] | unknown[]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const getOpenAPISpecParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetOpenAPISpecParams] | [AxiosRequestConfig])) => {
+export const getOpenAPISpecParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetOpenAPISpecParams] | [AxiosRequestConfig?])) => {
     const params = isGetOpenAPISpecObjectParams(config) ? config[0] : ['options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GetOpenAPISpecParams;
     const { options = {} } = params;
     const localVarPath = `/openapi.json`;

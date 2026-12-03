@@ -68,7 +68,7 @@ const isGetCrossAccountRequestObjectParams = (params: [GetCrossAccountRequestPar
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const getCrossAccountRequestParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetCrossAccountRequestParams] | [string, GetCrossAccountRequestQueryByEnum, string, GetCrossAccountRequestApprovedOnlyEnum, AxiosRequestConfig])) => {
+export const getCrossAccountRequestParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetCrossAccountRequestParams] | [string, GetCrossAccountRequestQueryByEnum?, string?, GetCrossAccountRequestApprovedOnlyEnum?, AxiosRequestConfig?])) => {
     const params = isGetCrossAccountRequestObjectParams(config) ? config[0] : ['uuid', 'queryBy', 'account', 'approvedOnly', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GetCrossAccountRequestParams;
     const { uuid, queryBy, account, approvedOnly, options = {} } = params;
     const localVarPath = `/cross-account-requests/{uuid}/`

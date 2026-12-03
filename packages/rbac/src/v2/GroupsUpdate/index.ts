@@ -39,7 +39,7 @@ const isGroupsUpdateObjectParams = (params: [GroupsUpdateParams] | unknown[]): p
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const groupsUpdateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsUpdateParams] | [string, GroupsGroupInput, AxiosRequestConfig])) => {
+export const groupsUpdateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsUpdateParams] | [string, GroupsGroupInput, AxiosRequestConfig?])) => {
     const params = isGroupsUpdateObjectParams(config) ? config[0] : ['uuid', 'groupsGroupInput', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GroupsUpdateParams;
     const { uuid, groupsGroupInput, options = {} } = params;
     const localVarPath = `/groups/{uuid}/`

@@ -33,7 +33,7 @@ const isPrincipalsReadObjectParams = (params: [PrincipalsReadParams] | unknown[]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const principalsReadParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PrincipalsReadParams] | [string, AxiosRequestConfig])) => {
+export const principalsReadParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PrincipalsReadParams] | [string, AxiosRequestConfig?])) => {
     const params = isPrincipalsReadObjectParams(config) ? config[0] : ['uuid', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as PrincipalsReadParams;
     const { uuid, options = {} } = params;
     const localVarPath = `/principals/{uuid}/`

@@ -63,7 +63,7 @@ const isPrincipalsListObjectParams = (params: [PrincipalsListParams] | unknown[]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const principalsListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PrincipalsListParams] | [number, number, string, PrincipalType, string, string, AxiosRequestConfig])) => {
+export const principalsListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PrincipalsListParams] | [number?, number?, string?, PrincipalType?, string?, string?, AxiosRequestConfig?])) => {
     const params = isPrincipalsListObjectParams(config) ? config[0] : ['limit', 'offset', 'username', 'type', 'serviceAccountType', 'orderBy', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as PrincipalsListParams;
     const { limit, offset, username, type, serviceAccountType, orderBy, options = {} } = params;
     const localVarPath = `/principals/`;

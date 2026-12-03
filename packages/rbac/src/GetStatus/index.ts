@@ -16,7 +16,7 @@ export type GetStatusReturnType = Status;
 const isGetStatusObjectParams = (params: [GetStatusParams] | unknown[]): params is [GetStatusParams] => {
   const l = params.length === 1
   if(l && typeof params[0] === 'object' && !Array.isArray(params[0])) {
-    return true
+    return true && Object.prototype.hasOwnProperty.call(params[0], 'options')
   }
   return false
 }
@@ -27,7 +27,7 @@ const isGetStatusObjectParams = (params: [GetStatusParams] | unknown[]): params 
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const getStatusParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetStatusParams] | [AxiosRequestConfig])) => {
+export const getStatusParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetStatusParams] | [AxiosRequestConfig?])) => {
     const params = isGetStatusObjectParams(config) ? config[0] : ['options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GetStatusParams;
     const { options = {} } = params;
     const localVarPath = `/status/`;

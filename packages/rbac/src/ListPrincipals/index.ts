@@ -163,7 +163,7 @@ const isListPrincipalsObjectParams = (params: [ListPrincipalsParams] | unknown[]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const listPrincipalsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ListPrincipalsParams] | [number, number, ListPrincipalsMatchCriteriaEnum, string, ListPrincipalsSortOrderEnum, string, ListPrincipalsStatusEnum, boolean, ListPrincipalsOrderByEnum, boolean, ListPrincipalsTypeEnum, string, string, string, AxiosRequestConfig])) => {
+export const listPrincipalsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ListPrincipalsParams] | [number?, number?, ListPrincipalsMatchCriteriaEnum?, string?, ListPrincipalsSortOrderEnum?, string?, ListPrincipalsStatusEnum?, boolean?, ListPrincipalsOrderByEnum?, boolean?, ListPrincipalsTypeEnum?, string?, string?, string?, AxiosRequestConfig?])) => {
     const params = isListPrincipalsObjectParams(config) ? config[0] : ['limit', 'offset', 'matchCriteria', 'usernames', 'sortOrder', 'email', 'status', 'adminOnly', 'orderBy', 'usernameOnly', 'type', 'name', 'owner', 'description', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as ListPrincipalsParams;
     const { limit, offset, matchCriteria, usernames, sortOrder, email, status, adminOnly, orderBy, usernameOnly, type, name, owner, description, options = {} } = params;
     const localVarPath = `/principals/`;

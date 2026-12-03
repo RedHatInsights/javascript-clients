@@ -39,7 +39,7 @@ const isUpdateRoleObjectParams = (params: [UpdateRoleParams] | unknown[]): param
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const updateRoleParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([UpdateRoleParams] | [string, RolePut, AxiosRequestConfig])) => {
+export const updateRoleParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([UpdateRoleParams] | [string, RolePut, AxiosRequestConfig?])) => {
     const params = isUpdateRoleObjectParams(config) ? config[0] : ['uuid', 'rolePut', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as UpdateRoleParams;
     const { uuid, rolePut, options = {} } = params;
     const localVarPath = `/roles/{uuid}/`

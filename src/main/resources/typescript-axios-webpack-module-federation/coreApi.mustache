@@ -7,7 +7,7 @@ import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/
 import type { {{#imports}}{{classname}}{{^-last}}, {{/-last}}{{/imports}} } from '../types';
 
 {{#models}}
-{{#model}}{{#isEnum}}{{>modelEnum}}{{/isEnum}}{{#oneOf}}{{#-first}}{{>modelOneOf}}{{/-first}}{{/oneOf}}{{^isEnum}}{{^oneOf}}{{>modelGeneric}}{{/oneOf}}{{/isEnum}}{{/model}}
+{{#model}}{{#isEnum}}{{>modelEnum}}{{/isEnum}}{{#oneOf}}{{#-first}}{{>modelOneOf}}{{/-first}}{{/oneOf}}{{#anyOf}}{{#-first}}{{>modelAnyOf}}{{/-first}}{{/anyOf}}{{^isEnum}}{{^oneOf}}{{^anyOf}}{{>modelGeneric}}{{/anyOf}}{{/oneOf}}{{/isEnum}}{{/model}}
 {{/models}}
 
 {{^listParam}}
@@ -54,7 +54,7 @@ export type {{operationIdCamelCase}}ReturnType = {{{returnType}}}{{^returnType}}
 const is{{operationIdCamelCase}}ObjectParams = (params: [{{operationIdCamelCase}}Params] | unknown[]): params is [{{operationIdCamelCase}}Params] => {
   const l = params.length === 1
   if(l && typeof params[0] === 'object' && !Array.isArray(params[0])) {
-    return true{{#allParams}}{{#required}} && Object.prototype.hasOwnProperty.call(params[0], '{{paramName}}'){{/required}}{{/allParams}}
+    return true{{#allParams}}{{#required}} && Object.prototype.hasOwnProperty.call(params[0], '{{paramName}}'){{/required}}{{/allParams}}{{^allParams}} && Object.prototype.hasOwnProperty.call(params[0], 'options'){{/allParams}}
   }
   return false
 }
@@ -68,7 +68,7 @@ const is{{operationIdCamelCase}}ObjectParams = (params: [{{operationIdCamelCase}
 * @deprecated{{/isDeprecated}}
 * @throws {RequiredError}
 */
-export const {{nickname}}ParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([{{operationIdCamelCase}}Params] | [{{#allParams}}{{#isEnum}}{{{datatypeWithEnum}}}{{/isEnum}}{{^isEnum}}{{{dataType}}}{{#isNullable}} | null{{/isNullable}}{{/isEnum}}, {{/allParams}}AxiosRequestConfig])) => {
+export const {{nickname}}ParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([{{operationIdCamelCase}}Params] | [{{#allParams}}{{#isEnum}}{{{datatypeWithEnum}}}{{/isEnum}}{{^isEnum}}{{{dataType}}}{{#isNullable}} | null{{/isNullable}}{{/isEnum}}{{^required}}?{{/required}}, {{/allParams}}AxiosRequestConfig?])) => {
     const params = is{{operationIdCamelCase}}ObjectParams(config) ? config[0] : [{{#allParams}}'{{paramName}}', {{/allParams}}'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as {{operationIdCamelCase}}Params;
     const { {{#allParams}}{{paramName}}, {{/allParams}}options = {} } = params;
 {{#allParams}}

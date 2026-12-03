@@ -51,7 +51,7 @@ const isWorkspacesQueryObjectParams = (params: [WorkspacesQueryParams] | unknown
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const workspacesQueryParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesQueryParams] | [WorkspacesWorkspaceQueryRequest, number, number, string, AxiosRequestConfig])) => {
+export const workspacesQueryParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesQueryParams] | [WorkspacesWorkspaceQueryRequest, number?, number?, string?, AxiosRequestConfig?])) => {
     const params = isWorkspacesQueryObjectParams(config) ? config[0] : ['workspacesWorkspaceQueryRequest', 'limit', 'offset', 'orderBy', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as WorkspacesQueryParams;
     const { workspacesWorkspaceQueryRequest, limit, offset, orderBy, options = {} } = params;
     const localVarPath = `/workspaces/query/`;

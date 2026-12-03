@@ -39,7 +39,7 @@ const isDeleteRoleFromGroupObjectParams = (params: [DeleteRoleFromGroupParams] |
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const deleteRoleFromGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([DeleteRoleFromGroupParams] | [string, string, AxiosRequestConfig])) => {
+export const deleteRoleFromGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([DeleteRoleFromGroupParams] | [string, string, AxiosRequestConfig?])) => {
     const params = isDeleteRoleFromGroupObjectParams(config) ? config[0] : ['uuid', 'roles', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as DeleteRoleFromGroupParams;
     const { uuid, roles, options = {} } = params;
     const localVarPath = `/groups/{uuid}/roles/`

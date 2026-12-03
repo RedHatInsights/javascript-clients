@@ -149,7 +149,7 @@ const isListGroupsObjectParams = (params: [ListGroupsParams] | unknown[]): param
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const listGroupsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ListGroupsParams] | [number, number, string, ListGroupsNameMatchEnum, ListGroupsScopeEnum, string, string, Array<string>, Array<string>, ListGroupsRoleDiscriminatorEnum, ListGroupsOrderByEnum, boolean, boolean, boolean, AxiosRequestConfig])) => {
+export const listGroupsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ListGroupsParams] | [number?, number?, string?, ListGroupsNameMatchEnum?, ListGroupsScopeEnum?, string?, string?, Array<string>?, Array<string>?, ListGroupsRoleDiscriminatorEnum?, ListGroupsOrderByEnum?, boolean?, boolean?, boolean?, AxiosRequestConfig?])) => {
     const params = isListGroupsObjectParams(config) ? config[0] : ['limit', 'offset', 'name', 'nameMatch', 'scope', 'username', 'excludeUsername', 'uuid', 'roleNames', 'roleDiscriminator', 'orderBy', 'platformDefault', 'adminDefault', 'system', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as ListGroupsParams;
     const { limit, offset, name, nameMatch, scope, username, excludeUsername, uuid, roleNames, roleDiscriminator, orderBy, platformDefault, adminDefault, system, options = {} } = params;
     const localVarPath = `/groups/`;

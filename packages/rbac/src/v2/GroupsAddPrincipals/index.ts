@@ -39,7 +39,7 @@ const isGroupsAddPrincipalsObjectParams = (params: [GroupsAddPrincipalsParams] |
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const groupsAddPrincipalsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsAddPrincipalsParams] | [string, GroupsAddPrincipalsInput, AxiosRequestConfig])) => {
+export const groupsAddPrincipalsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsAddPrincipalsParams] | [string, GroupsAddPrincipalsInput, AxiosRequestConfig?])) => {
     const params = isGroupsAddPrincipalsObjectParams(config) ? config[0] : ['uuid', 'groupsAddPrincipalsInput', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GroupsAddPrincipalsParams;
     const { uuid, groupsAddPrincipalsInput, options = {} } = params;
     const localVarPath = `/groups/{uuid}/principals/`

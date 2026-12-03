@@ -38,7 +38,7 @@ const isRolesReadObjectParams = (params: [RolesReadParams] | unknown[]): params 
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const rolesReadParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RolesReadParams] | [string, string, AxiosRequestConfig])) => {
+export const rolesReadParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RolesReadParams] | [string, string?, AxiosRequestConfig?])) => {
     const params = isRolesReadObjectParams(config) ? config[0] : ['id', 'fields', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as RolesReadParams;
     const { id, fields, options = {} } = params;
     const localVarPath = `/roles/{id}/`

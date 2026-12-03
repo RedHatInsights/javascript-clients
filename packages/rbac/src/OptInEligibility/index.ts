@@ -16,7 +16,7 @@ export type OptInEligibilityReturnType = OptInEligibility200Response;
 const isOptInEligibilityObjectParams = (params: [OptInEligibilityParams] | unknown[]): params is [OptInEligibilityParams] => {
   const l = params.length === 1
   if(l && typeof params[0] === 'object' && !Array.isArray(params[0])) {
-    return true
+    return true && Object.prototype.hasOwnProperty.call(params[0], 'options')
   }
   return false
 }
@@ -27,7 +27,7 @@ const isOptInEligibilityObjectParams = (params: [OptInEligibilityParams] | unkno
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const optInEligibilityParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([OptInEligibilityParams] | [AxiosRequestConfig])) => {
+export const optInEligibilityParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([OptInEligibilityParams] | [AxiosRequestConfig?])) => {
     const params = isOptInEligibilityObjectParams(config) ? config[0] : ['options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as OptInEligibilityParams;
     const { options = {} } = params;
     const localVarPath = `/tenant/opt-in/eligibility/`;

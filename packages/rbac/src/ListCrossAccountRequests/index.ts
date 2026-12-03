@@ -117,7 +117,7 @@ const isListCrossAccountRequestsObjectParams = (params: [ListCrossAccountRequest
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const listCrossAccountRequestsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ListCrossAccountRequestsParams] | [number, number, ListCrossAccountRequestsQueryByEnum, string, string, ListCrossAccountRequestsApprovedOnlyEnum, ListCrossAccountRequestsStatusEnum, ListCrossAccountRequestsOrderByEnum, AxiosRequestConfig])) => {
+export const listCrossAccountRequestsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ListCrossAccountRequestsParams] | [number?, number?, ListCrossAccountRequestsQueryByEnum?, string?, string?, ListCrossAccountRequestsApprovedOnlyEnum?, ListCrossAccountRequestsStatusEnum?, ListCrossAccountRequestsOrderByEnum?, AxiosRequestConfig?])) => {
     const params = isListCrossAccountRequestsObjectParams(config) ? config[0] : ['limit', 'offset', 'queryBy', 'account', 'orgId', 'approvedOnly', 'status', 'orderBy', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as ListCrossAccountRequestsParams;
     const { limit, offset, queryBy, account, orgId, approvedOnly, status, orderBy, options = {} } = params;
     const localVarPath = `/cross-account-requests/`;

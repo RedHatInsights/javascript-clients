@@ -39,7 +39,7 @@ const isWorkspacesUpdateObjectParams = (params: [WorkspacesUpdateParams] | unkno
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const workspacesUpdateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesUpdateParams] | [string, WorkspacesUpdateWorkspaceRequest, AxiosRequestConfig])) => {
+export const workspacesUpdateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesUpdateParams] | [string, WorkspacesUpdateWorkspaceRequest, AxiosRequestConfig?])) => {
     const params = isWorkspacesUpdateObjectParams(config) ? config[0] : ['id', 'workspacesUpdateWorkspaceRequest', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as WorkspacesUpdateParams;
     const { id, workspacesUpdateWorkspaceRequest, options = {} } = params;
     const localVarPath = `/workspaces/{id}/`

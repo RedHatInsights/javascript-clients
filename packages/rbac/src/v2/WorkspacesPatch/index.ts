@@ -38,7 +38,7 @@ const isWorkspacesPatchObjectParams = (params: [WorkspacesPatchParams] | unknown
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const workspacesPatchParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesPatchParams] | [string, WorkspacesPatchWorkspaceRequest, AxiosRequestConfig])) => {
+export const workspacesPatchParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesPatchParams] | [string, WorkspacesPatchWorkspaceRequest, AxiosRequestConfig?])) => {
     const params = isWorkspacesPatchObjectParams(config) ? config[0] : ['id', 'workspacesPatchWorkspaceRequest', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as WorkspacesPatchParams;
     const { id, workspacesPatchWorkspaceRequest, options = {} } = params;
     const localVarPath = `/workspaces/{id}/`

@@ -33,7 +33,7 @@ const isDeleteGroupObjectParams = (params: [DeleteGroupParams] | unknown[]): par
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const deleteGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([DeleteGroupParams] | [string, AxiosRequestConfig])) => {
+export const deleteGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([DeleteGroupParams] | [string, AxiosRequestConfig?])) => {
     const params = isDeleteGroupObjectParams(config) ? config[0] : ['uuid', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as DeleteGroupParams;
     const { uuid, options = {} } = params;
     const localVarPath = `/groups/{uuid}/`

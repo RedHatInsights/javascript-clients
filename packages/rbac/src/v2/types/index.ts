@@ -189,22 +189,10 @@ export type GroupScope = typeof GroupScope[keyof typeof GroupScope];
 /**
  * Principals to add to a group. At least one of usernames or service_accounts must be present and non-empty; an empty object is rejected.
  * @export
- * @interface GroupsAddPrincipalsInput
+ * @type GroupsAddPrincipalsInput
  */
-export interface GroupsAddPrincipalsInput {
-    /**
-     * Usernames to add. At most 100 unique identifiers are allowed after deduplication.
-     * @type {Array<string>}
-     * @memberof GroupsAddPrincipalsInput
-     */
-    'usernames': Array<string>;
-    /**
-     * Service account client IDs to add. Must contain at least one item. At most 100 unique identifiers are allowed after deduplication.
-     * @type {Array<string>}
-     * @memberof GroupsAddPrincipalsInput
-     */
-    'service_accounts': Array<string>;
-}
+export type GroupsAddPrincipalsInput = GroupsAddServiceAccountsInput | GroupsAddUsernamesInput;
+
 /**
  * Add principals by service account client ID. usernames may also be supplied.
  * @export
@@ -246,90 +234,16 @@ export interface GroupsAddUsernamesInput {
 /**
  *
  * @export
- * @interface GroupsCreate400Response
+ * @type GroupsCreate400Response
  */
-export interface GroupsCreate400Response {
-    /**
-     *
-     * @type {ProblemsProblemType}
-     * @memberof GroupsCreate400Response
-     */
-    'type': ProblemsProblemType;
-    /**
-     *
-     * @type {number}
-     * @memberof GroupsCreate400Response
-     */
-    'status'?: GroupsCreate400ResponseStatusEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupsCreate400Response
-     */
-    'title': string;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupsCreate400Response
-     */
-    'detail': string;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupsCreate400Response
-     */
-    'instance'?: string;
-}
-
-export const GroupsCreate400ResponseStatusEnum = {
-    NUMBER_400: 400
-} as const;
-
-export type GroupsCreate400ResponseStatusEnum = typeof GroupsCreate400ResponseStatusEnum[keyof typeof GroupsCreate400ResponseStatusEnum];
+export type GroupsCreate400Response = ProblemsProblem400 | ProblemsProblem400AlreadyExists;
 
 /**
  *
  * @export
- * @interface GroupsDestroy400Response
+ * @type GroupsDestroy400Response
  */
-export interface GroupsDestroy400Response {
-    /**
-     *
-     * @type {ProblemsProblemType}
-     * @memberof GroupsDestroy400Response
-     */
-    'type': ProblemsProblemType;
-    /**
-     *
-     * @type {number}
-     * @memberof GroupsDestroy400Response
-     */
-    'status'?: GroupsDestroy400ResponseStatusEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupsDestroy400Response
-     */
-    'title': string;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupsDestroy400Response
-     */
-    'detail': string;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupsDestroy400Response
-     */
-    'instance'?: string;
-}
-
-export const GroupsDestroy400ResponseStatusEnum = {
-    NUMBER_400: 400
-} as const;
-
-export type GroupsDestroy400ResponseStatusEnum = typeof GroupsDestroy400ResponseStatusEnum[keyof typeof GroupsDestroy400ResponseStatusEnum];
+export type GroupsDestroy400Response = ProblemsProblem400 | ProblemsProblem400ProtectedObject;
 
 /**
  *
@@ -470,46 +384,9 @@ export interface GroupsPrincipalListResponse {
 /**
  *
  * @export
- * @interface GroupsUpdate400Response
+ * @type GroupsUpdate400Response
  */
-export interface GroupsUpdate400Response {
-    /**
-     *
-     * @type {ProblemsProblemType}
-     * @memberof GroupsUpdate400Response
-     */
-    'type': ProblemsProblemType;
-    /**
-     *
-     * @type {number}
-     * @memberof GroupsUpdate400Response
-     */
-    'status'?: GroupsUpdate400ResponseStatusEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupsUpdate400Response
-     */
-    'title': string;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupsUpdate400Response
-     */
-    'detail': string;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupsUpdate400Response
-     */
-    'instance'?: string;
-}
-
-export const GroupsUpdate400ResponseStatusEnum = {
-    NUMBER_400: 400
-} as const;
-
-export type GroupsUpdate400ResponseStatusEnum = typeof GroupsUpdate400ResponseStatusEnum[keyof typeof GroupsUpdate400ResponseStatusEnum];
+export type GroupsUpdate400Response = ProblemsProblem400 | ProblemsProblem400AlreadyExists | ProblemsProblem400ProtectedObject;
 
 /**
  *
@@ -1819,41 +1696,17 @@ export interface RoleBindingsRoleBindingBySubject {
 /**
  * Subject of the role binding
  * @export
- * @interface RoleBindingsRoleBindingBySubjectSubject
+ * @type RoleBindingsRoleBindingBySubjectSubject
  */
-export interface RoleBindingsRoleBindingBySubjectSubject {
-    /**
-     *
-     * @type {string}
-     * @memberof RoleBindingsRoleBindingBySubjectSubject
-     */
-    'id'?: string;
-    /**
-     * Type of subject
-     * @type {string}
-     * @memberof RoleBindingsRoleBindingBySubjectSubject
-     */
-    'type': string;
-}
+export type RoleBindingsRoleBindingBySubjectSubject = RoleBindingsGroupSubject | RoleBindingsUserSubject;
+
 /**
  * The subject (user or group) that is granted the role
  * @export
- * @interface RoleBindingsRoleBindingSubject
+ * @type RoleBindingsRoleBindingSubject
  */
-export interface RoleBindingsRoleBindingSubject {
-    /**
-     *
-     * @type {string}
-     * @memberof RoleBindingsRoleBindingSubject
-     */
-    'id'?: string;
-    /**
-     * Type of subject
-     * @type {string}
-     * @memberof RoleBindingsRoleBindingSubject
-     */
-    'type': string;
-}
+export type RoleBindingsRoleBindingSubject = RoleBindingsGroupSubject | RoleBindingsUserSubject;
+
 /**
  * Request body for updating role bindings - contains the new roles to assign
  * @export
@@ -2126,46 +1979,9 @@ export interface WorkspacesCreateWorkspaceResponse {
 /**
  *
  * @export
- * @interface WorkspacesDelete400Response
+ * @type WorkspacesDelete400Response
  */
-export interface WorkspacesDelete400Response {
-    /**
-     *
-     * @type {ProblemsProblemType}
-     * @memberof WorkspacesDelete400Response
-     */
-    'type': ProblemsProblemType;
-    /**
-     *
-     * @type {number}
-     * @memberof WorkspacesDelete400Response
-     */
-    'status'?: WorkspacesDelete400ResponseStatusEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesDelete400Response
-     */
-    'title': string;
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesDelete400Response
-     */
-    'detail': string;
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesDelete400Response
-     */
-    'instance'?: string;
-}
-
-export const WorkspacesDelete400ResponseStatusEnum = {
-    NUMBER_400: 400
-} as const;
-
-export type WorkspacesDelete400ResponseStatusEnum = typeof WorkspacesDelete400ResponseStatusEnum[keyof typeof WorkspacesDelete400ResponseStatusEnum];
+export type WorkspacesDelete400Response = ProblemsProblem400 | ProblemsProblem400ProtectedObject | ProblemsWorkspaceProblem400WorkspaceNotEmpty;
 
 /**
  *
@@ -2272,53 +2088,9 @@ export interface WorkspacesPatchWorkspaceResponse {
 /**
  *
  * @export
- * @interface WorkspacesRead200Response
+ * @type WorkspacesRead200Response
  */
-export interface WorkspacesRead200Response {
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'id': string;
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'parent_id'?: string;
-    /**
-     *
-     * @type {WorkspacesWorkspaceTypes}
-     * @memberof WorkspacesRead200Response
-     */
-    'type': WorkspacesWorkspaceTypes;
-    /**
-     * Workspace A
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'name': string;
-    /**
-     * Description of Workspace A
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'description'?: string;
-    /**
-     * 2019-01-21T17:32:28Z
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'created': string;
-    /**
-     * 2019-01-21T17:32:28Z
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'modified': string;
-}
-
+export type WorkspacesRead200Response = WorkspacesReadWorkspaceResponse | WorkspacesReadWorkspaceWithAncestryResponse;
 
 /**
  *

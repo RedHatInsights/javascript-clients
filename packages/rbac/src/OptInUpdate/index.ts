@@ -33,7 +33,7 @@ const isOptInUpdateObjectParams = (params: [OptInUpdateParams] | unknown[]): par
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const optInUpdateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([OptInUpdateParams] | [OptInUpdateRequest, AxiosRequestConfig])) => {
+export const optInUpdateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([OptInUpdateParams] | [OptInUpdateRequest, AxiosRequestConfig?])) => {
     const params = isOptInUpdateObjectParams(config) ? config[0] : ['optInUpdateRequest', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as OptInUpdateParams;
     const { optInUpdateRequest, options = {} } = params;
     const localVarPath = `/tenant/opt-in/`;

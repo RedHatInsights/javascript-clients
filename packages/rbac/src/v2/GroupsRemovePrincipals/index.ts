@@ -45,7 +45,7 @@ const isGroupsRemovePrincipalsObjectParams = (params: [GroupsRemovePrincipalsPar
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const groupsRemovePrincipalsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsRemovePrincipalsParams] | [string, string, string, AxiosRequestConfig])) => {
+export const groupsRemovePrincipalsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsRemovePrincipalsParams] | [string, string?, string?, AxiosRequestConfig?])) => {
     const params = isGroupsRemovePrincipalsObjectParams(config) ? config[0] : ['uuid', 'usernames', 'serviceAccounts', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GroupsRemovePrincipalsParams;
     const { uuid, usernames, serviceAccounts, options = {} } = params;
     const localVarPath = `/groups/{uuid}/principals/`

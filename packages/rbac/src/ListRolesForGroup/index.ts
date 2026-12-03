@@ -98,7 +98,7 @@ const isListRolesForGroupObjectParams = (params: [ListRolesForGroupParams] | unk
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const listRolesForGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ListRolesForGroupParams] | [string, boolean, string, string, string, boolean, string, number, number, ListRolesForGroupOrderByEnum, AxiosRequestConfig])) => {
+export const listRolesForGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ListRolesForGroupParams] | [string, boolean?, string?, string?, string?, boolean?, string?, number?, number?, ListRolesForGroupOrderByEnum?, AxiosRequestConfig?])) => {
     const params = isListRolesForGroupObjectParams(config) ? config[0] : ['uuid', 'exclude', 'roleName', 'roleDisplayName', 'roleDescription', 'roleSystem', 'roleExternalTenant', 'limit', 'offset', 'orderBy', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as ListRolesForGroupParams;
     const { uuid, exclude, roleName, roleDisplayName, roleDescription, roleSystem, roleExternalTenant, limit, offset, orderBy, options = {} } = params;
     const localVarPath = `/groups/{uuid}/roles/`

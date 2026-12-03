@@ -111,7 +111,7 @@ const isRoleBindingsListObjectParams = (params: [RoleBindingsListParams] | unkno
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const roleBindingsListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RoleBindingsListParams] | [number, string, string, string, string, string, RoleBindingsBindingSubjectType, string, ExcludeSources, RoleBindingsGrantedSubjectFilterType, string, string, string, string, AxiosRequestConfig])) => {
+export const roleBindingsListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RoleBindingsListParams] | [number?, string?, string?, string?, string?, string?, RoleBindingsBindingSubjectType?, string?, ExcludeSources?, RoleBindingsGrantedSubjectFilterType?, string?, string?, string?, string?, AxiosRequestConfig?])) => {
     const params = isRoleBindingsListObjectParams(config) ? config[0] : ['limit', 'cursor', 'roleId', 'resourceId', 'resourceType', 'resourceTenantOrgId', 'subjectType', 'subjectId', 'excludeSources', 'grantedSubjectType', 'grantedSubjectId', 'grantedSubjectPrincipalUserId', 'fields', 'orderBy', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as RoleBindingsListParams;
     const { limit, cursor, roleId, resourceId, resourceType, resourceTenantOrgId, subjectType, subjectId, excludeSources, grantedSubjectType, grantedSubjectId, grantedSubjectPrincipalUserId, fields, orderBy, options = {} } = params;
     const localVarPath = `/role-bindings/`;

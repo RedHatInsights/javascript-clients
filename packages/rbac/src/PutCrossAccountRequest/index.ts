@@ -39,7 +39,7 @@ const isPutCrossAccountRequestObjectParams = (params: [PutCrossAccountRequestPar
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const putCrossAccountRequestParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PutCrossAccountRequestParams] | [string, CrossAccountRequestUpdateIn, AxiosRequestConfig])) => {
+export const putCrossAccountRequestParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PutCrossAccountRequestParams] | [string, CrossAccountRequestUpdateIn, AxiosRequestConfig?])) => {
     const params = isPutCrossAccountRequestObjectParams(config) ? config[0] : ['uuid', 'crossAccountRequestUpdateIn', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as PutCrossAccountRequestParams;
     const { uuid, crossAccountRequestUpdateIn, options = {} } = params;
     const localVarPath = `/cross-account-requests/{uuid}/`

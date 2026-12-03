@@ -39,7 +39,7 @@ const isWorkspacesReadObjectParams = (params: [WorkspacesReadParams] | unknown[]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const workspacesReadParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesReadParams] | [string, boolean, AxiosRequestConfig])) => {
+export const workspacesReadParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesReadParams] | [string, boolean?, AxiosRequestConfig?])) => {
     const params = isWorkspacesReadObjectParams(config) ? config[0] : ['id', 'includeAncestry', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as WorkspacesReadParams;
     const { id, includeAncestry, options = {} } = params;
     const localVarPath = `/workspaces/{id}/`

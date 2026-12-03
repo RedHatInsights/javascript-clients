@@ -45,7 +45,7 @@ const isGetRoleAccessObjectParams = (params: [GetRoleAccessParams] | unknown[]):
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const getRoleAccessParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetRoleAccessParams] | [string, number, number, AxiosRequestConfig])) => {
+export const getRoleAccessParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetRoleAccessParams] | [string, number?, number?, AxiosRequestConfig?])) => {
     const params = isGetRoleAccessObjectParams(config) ? config[0] : ['uuid', 'limit', 'offset', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GetRoleAccessParams;
     const { uuid, limit, offset, options = {} } = params;
     const localVarPath = `/roles/{uuid}/access/`

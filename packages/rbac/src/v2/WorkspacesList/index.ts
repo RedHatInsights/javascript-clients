@@ -75,7 +75,7 @@ const isWorkspacesListObjectParams = (params: [WorkspacesListParams] | unknown[]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const workspacesListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesListParams] | [number, number, string, string, string, Array<string>, string, boolean, AxiosRequestConfig])) => {
+export const workspacesListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesListParams] | [number?, number?, string?, string?, string?, Array<string>?, string?, boolean?, AxiosRequestConfig?])) => {
     const params = isWorkspacesListObjectParams(config) ? config[0] : ['limit', 'offset', 'type', 'name', 'parentId', 'ids', 'orderBy', 'withAncestry', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as WorkspacesListParams;
     const { limit, offset, type, name, parentId, ids, orderBy, withAncestry, options = {} } = params;
     const localVarPath = `/workspaces/`;

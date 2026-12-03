@@ -93,7 +93,7 @@ const isPermissionsListObjectParams = (params: [PermissionsListParams] | unknown
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const permissionsListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PermissionsListParams] | [number, number, string, string, string, string, boolean, string, boolean, string, string, AxiosRequestConfig])) => {
+export const permissionsListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PermissionsListParams] | [number?, number?, string?, string?, string?, string?, boolean?, string?, boolean?, string?, string?, AxiosRequestConfig?])) => {
     const params = isPermissionsListObjectParams(config) ? config[0] : ['limit', 'offset', 'application', 'resourceType', 'operation', 'permission', 'excludeGlobals', 'excludeRoles', 'allowedOnly', 'fields', 'orderBy', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as PermissionsListParams;
     const { limit, offset, application, resourceType, operation, permission, excludeGlobals, excludeRoles, allowedOnly, fields, orderBy, options = {} } = params;
     const localVarPath = `/permissions/`;

@@ -32,7 +32,7 @@ const isRolesBatchDeleteObjectParams = (params: [RolesBatchDeleteParams] | unkno
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const rolesBatchDeleteParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RolesBatchDeleteParams] | [RolesBatchDeleteRolesRequest, AxiosRequestConfig])) => {
+export const rolesBatchDeleteParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RolesBatchDeleteParams] | [RolesBatchDeleteRolesRequest, AxiosRequestConfig?])) => {
     const params = isRolesBatchDeleteObjectParams(config) ? config[0] : ['rolesBatchDeleteRolesRequest', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as RolesBatchDeleteParams;
     const { rolesBatchDeleteRolesRequest, options = {} } = params;
     const localVarPath = `/roles:batchDelete/`;

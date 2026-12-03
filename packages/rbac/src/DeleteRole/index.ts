@@ -33,7 +33,7 @@ const isDeleteRoleObjectParams = (params: [DeleteRoleParams] | unknown[]): param
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const deleteRoleParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([DeleteRoleParams] | [string, AxiosRequestConfig])) => {
+export const deleteRoleParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([DeleteRoleParams] | [string, AxiosRequestConfig?])) => {
     const params = isDeleteRoleObjectParams(config) ? config[0] : ['uuid', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as DeleteRoleParams;
     const { uuid, options = {} } = params;
     const localVarPath = `/roles/{uuid}/`

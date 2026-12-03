@@ -16,7 +16,7 @@ export type OptInStatusReturnType = OptInStatus;
 const isOptInStatusObjectParams = (params: [OptInStatusParams] | unknown[]): params is [OptInStatusParams] => {
   const l = params.length === 1
   if(l && typeof params[0] === 'object' && !Array.isArray(params[0])) {
-    return true
+    return true && Object.prototype.hasOwnProperty.call(params[0], 'options')
   }
   return false
 }
@@ -27,7 +27,7 @@ const isOptInStatusObjectParams = (params: [OptInStatusParams] | unknown[]): par
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const optInStatusParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([OptInStatusParams] | [AxiosRequestConfig])) => {
+export const optInStatusParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([OptInStatusParams] | [AxiosRequestConfig?])) => {
     const params = isOptInStatusObjectParams(config) ? config[0] : ['options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as OptInStatusParams;
     const { options = {} } = params;
     const localVarPath = `/tenant/opt-in/`;

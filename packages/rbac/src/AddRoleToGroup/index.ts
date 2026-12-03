@@ -39,7 +39,7 @@ const isAddRoleToGroupObjectParams = (params: [AddRoleToGroupParams] | unknown[]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const addRoleToGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([AddRoleToGroupParams] | [string, GroupRoleIn, AxiosRequestConfig])) => {
+export const addRoleToGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([AddRoleToGroupParams] | [string, GroupRoleIn, AxiosRequestConfig?])) => {
     const params = isAddRoleToGroupObjectParams(config) ? config[0] : ['uuid', 'groupRoleIn', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as AddRoleToGroupParams;
     const { uuid, groupRoleIn, options = {} } = params;
     const localVarPath = `/groups/{uuid}/roles/`

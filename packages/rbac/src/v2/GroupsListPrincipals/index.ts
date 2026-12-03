@@ -105,7 +105,7 @@ const isGroupsListPrincipalsObjectParams = (params: [GroupsListPrincipalsParams]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const groupsListPrincipalsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsListPrincipalsParams] | [string, PrincipalTypeFilter, string, string, boolean, boolean, string, string, string, string, number, number, string, AxiosRequestConfig])) => {
+export const groupsListPrincipalsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsListPrincipalsParams] | [string, PrincipalTypeFilter?, string?, string?, boolean?, boolean?, string?, string?, string?, string?, number?, number?, string?, AxiosRequestConfig?])) => {
     const params = isGroupsListPrincipalsObjectParams(config) ? config[0] : ['uuid', 'principalType', 'username', 'principalUsername', 'usernameOnly', 'adminOnly', 'serviceAccountName', 'serviceAccountDescription', 'serviceAccountType', 'serviceAccountClientIds', 'limit', 'offset', 'orderBy', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GroupsListPrincipalsParams;
     const { uuid, principalType, username, principalUsername, usernameOnly, adminOnly, serviceAccountName, serviceAccountDescription, serviceAccountType, serviceAccountClientIds, limit, offset, orderBy, options = {} } = params;
     const localVarPath = `/groups/{uuid}/principals/`

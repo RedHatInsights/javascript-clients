@@ -33,7 +33,7 @@ const isGroupsDestroyObjectParams = (params: [GroupsDestroyParams] | unknown[]):
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const groupsDestroyParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsDestroyParams] | [string, AxiosRequestConfig])) => {
+export const groupsDestroyParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GroupsDestroyParams] | [string, AxiosRequestConfig?])) => {
     const params = isGroupsDestroyObjectParams(config) ? config[0] : ['uuid', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GroupsDestroyParams;
     const { uuid, options = {} } = params;
     const localVarPath = `/groups/{uuid}/`

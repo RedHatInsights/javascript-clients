@@ -83,7 +83,7 @@ const isGetPrincipalAccessObjectParams = (params: [GetPrincipalAccessParams] | u
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const getPrincipalAccessParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetPrincipalAccessParams] | [string, string, GetPrincipalAccessOrderByEnum, GetPrincipalAccessStatusEnum, number, number, AxiosRequestConfig])) => {
+export const getPrincipalAccessParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetPrincipalAccessParams] | [string, string?, GetPrincipalAccessOrderByEnum?, GetPrincipalAccessStatusEnum?, number?, number?, AxiosRequestConfig?])) => {
     const params = isGetPrincipalAccessObjectParams(config) ? config[0] : ['application', 'username', 'orderBy', 'status', 'limit', 'offset', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GetPrincipalAccessParams;
     const { application, username, orderBy, status, limit, offset, options = {} } = params;
     const localVarPath = `/access/`;

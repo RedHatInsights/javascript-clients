@@ -39,7 +39,7 @@ const isPatchCrossAccountRequestObjectParams = (params: [PatchCrossAccountReques
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const patchCrossAccountRequestParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PatchCrossAccountRequestParams] | [string, CrossAccountRequestPatch, AxiosRequestConfig])) => {
+export const patchCrossAccountRequestParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([PatchCrossAccountRequestParams] | [string, CrossAccountRequestPatch, AxiosRequestConfig?])) => {
     const params = isPatchCrossAccountRequestObjectParams(config) ? config[0] : ['uuid', 'crossAccountRequestPatch', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as PatchCrossAccountRequestParams;
     const { uuid, crossAccountRequestPatch, options = {} } = params;
     const localVarPath = `/cross-account-requests/{uuid}/`
