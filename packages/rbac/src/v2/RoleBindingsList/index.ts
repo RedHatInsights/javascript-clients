@@ -1,13 +1,9 @@
-// @ts-ignore
 import type { AxiosPromise, AxiosInstance, AxiosRequestConfig, Method } from 'axios';
-// @ts-ignore
-import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-// @ts-ignore
-import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/dist/base';
-import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/dist/configuration';
+import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/common';
+import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/common';
+import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/base';
+import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/configuration';
 
-// @ts-ignore
 import type { ExcludeSources, ProblemsProblem400, ProblemsProblem401, ProblemsProblem403, ProblemsProblem500, RoleBindingsBindingSubjectType, RoleBindingsGrantedSubjectFilterType, RoleBindingsList200Response } from '../types';
 
 
@@ -109,13 +105,13 @@ const isRoleBindingsListObjectParams = (params: [RoleBindingsListParams] | unkno
   return false
 }
 /**
-* List role bindings
+* List role bindings. Uses cursor pagination (`limit`, `cursor`). Max limit 1000.
 * @summary List role bindings
 * @param {RoleBindingsListParams} config with all available params.
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const roleBindingsListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RoleBindingsListParams] | [number, string, string, string, string, string, RoleBindingsBindingSubjectType, string, ExcludeSources, RoleBindingsGrantedSubjectFilterType, string, string, string, string, AxiosRequestConfig])) => {
+export const roleBindingsListParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RoleBindingsListParams] | [number?, string?, string?, string?, string?, string?, RoleBindingsBindingSubjectType?, string?, ExcludeSources?, RoleBindingsGrantedSubjectFilterType?, string?, string?, string?, string?, AxiosRequestConfig?])) => {
     const params = isRoleBindingsListObjectParams(config) ? config[0] : ['limit', 'cursor', 'roleId', 'resourceId', 'resourceType', 'resourceTenantOrgId', 'subjectType', 'subjectId', 'excludeSources', 'grantedSubjectType', 'grantedSubjectId', 'grantedSubjectPrincipalUserId', 'fields', 'orderBy', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as RoleBindingsListParams;
     const { limit, cursor, roleId, resourceId, resourceType, resourceTenantOrgId, subjectType, subjectId, excludeSources, grantedSubjectType, grantedSubjectId, grantedSubjectPrincipalUserId, fields, orderBy, options = {} } = params;
     const localVarPath = `/role-bindings/`;

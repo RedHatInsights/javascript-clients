@@ -1,13 +1,9 @@
-// @ts-ignore
 import type { AxiosPromise, AxiosInstance, AxiosRequestConfig, Method } from 'axios';
-// @ts-ignore
-import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-// @ts-ignore
-import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/dist/base';
-import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/dist/configuration';
+import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/common';
+import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/common';
+import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/base';
+import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/configuration';
 
-// @ts-ignore
 import type { AuditLogPagination } from '../types';
 
 
@@ -76,7 +72,8 @@ export const GetAuditlogsActionEnum = {
     Add: 'add',
     Edit: 'edit',
     Create: 'create',
-    Remove: 'remove'
+    Remove: 'remove',
+    Read: 'read'
 } as const;
 export type GetAuditlogsActionEnum = typeof GetAuditlogsActionEnum[keyof typeof GetAuditlogsActionEnum];
 /**
@@ -119,7 +116,7 @@ const isGetAuditlogsObjectParams = (params: [GetAuditlogsParams] | unknown[]): p
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const getAuditlogsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetAuditlogsParams] | [number, number, string, Array<GetAuditlogsResourceTypeEnum>, Array<GetAuditlogsActionEnum>, GetAuditlogsNameMatchEnum, GetAuditlogsOrderByEnum, AxiosRequestConfig])) => {
+export const getAuditlogsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetAuditlogsParams] | [number?, number?, string?, Array<GetAuditlogsResourceTypeEnum>?, Array<GetAuditlogsActionEnum>?, GetAuditlogsNameMatchEnum?, GetAuditlogsOrderByEnum?, AxiosRequestConfig?])) => {
     const params = isGetAuditlogsObjectParams(config) ? config[0] : ['limit', 'offset', 'principalUsername', 'resourceType', 'action', 'nameMatch', 'orderBy', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GetAuditlogsParams;
     const { limit, offset, principalUsername, resourceType, action, nameMatch, orderBy, options = {} } = params;
     const localVarPath = `/auditlogs/`;

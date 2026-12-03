@@ -965,34 +965,9 @@ export interface GroupPrincipalIn {
 /**
  *
  * @export
- * @interface GroupPrincipalInPrincipalsInner
+ * @type GroupPrincipalInPrincipalsInner
  */
-export interface GroupPrincipalInPrincipalsInner {
-    /**
-     *
-     * @type {string}
-     * @memberof GroupPrincipalInPrincipalsInner
-     */
-    'username': string;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupPrincipalInPrincipalsInner
-     */
-    'type': GroupPrincipalInPrincipalsInnerTypeEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof GroupPrincipalInPrincipalsInner
-     */
-    'clientId': string;
-}
-
-export const GroupPrincipalInPrincipalsInnerTypeEnum = {
-    ServiceAccount: 'service-account'
-} as const;
-
-export type GroupPrincipalInPrincipalsInnerTypeEnum = typeof GroupPrincipalInPrincipalsInnerTypeEnum[keyof typeof GroupPrincipalInPrincipalsInnerTypeEnum];
+export type GroupPrincipalInPrincipalsInner = PrincipalIn | ServiceAccountIn;
 
 /**
  *
@@ -1161,6 +1136,133 @@ export interface ModelError {
      * @memberof ModelError
      */
     'errors': Array<ErrorErrorsInner>;
+}
+/**
+ *
+ * @export
+ * @type OptInEligibility200Response
+ */
+export type OptInEligibility200Response = OptInEligibleResponse | OptInIneligibleResponse;
+
+/**
+ *
+ * @export
+ * @interface OptInEligibleResponse
+ */
+export interface OptInEligibleResponse {
+    /**
+     *
+     * @type {boolean}
+     * @memberof OptInEligibleResponse
+     */
+    'eligible': boolean;
+}
+/**
+ *
+ * @export
+ * @interface OptInIneligibleGroup
+ */
+export interface OptInIneligibleGroup {
+    /**
+     *
+     * @type {string}
+     * @memberof OptInIneligibleGroup
+     */
+    'name': string;
+    /**
+     *
+     * @type {string}
+     * @memberof OptInIneligibleGroup
+     */
+    'uuid': string;
+    /**
+     *
+     * @type {Array<OptInIneligibleRole>}
+     * @memberof OptInIneligibleGroup
+     */
+    'ineligible_system_roles': Array<OptInIneligibleRole>;
+}
+/**
+ *
+ * @export
+ * @interface OptInIneligibleResponse
+ */
+export interface OptInIneligibleResponse {
+    /**
+     *
+     * @type {boolean}
+     * @memberof OptInIneligibleResponse
+     */
+    'eligible': boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof OptInIneligibleResponse
+     */
+    'bootstrapped': boolean;
+    /**
+     *
+     * @type {Array<OptInIneligibleRole>}
+     * @memberof OptInIneligibleResponse
+     */
+    'ineligible_custom_roles': Array<OptInIneligibleRole>;
+    /**
+     *
+     * @type {Array<OptInIneligibleGroup>}
+     * @memberof OptInIneligibleResponse
+     */
+    'ineligible_groups': Array<OptInIneligibleGroup>;
+}
+/**
+ *
+ * @export
+ * @interface OptInIneligibleRole
+ */
+export interface OptInIneligibleRole {
+    /**
+     *
+     * @type {string}
+     * @memberof OptInIneligibleRole
+     */
+    'name': string;
+    /**
+     *
+     * @type {string}
+     * @memberof OptInIneligibleRole
+     */
+    'uuid': string;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof OptInIneligibleRole
+     */
+    'ineligible_applications': Array<string>;
+}
+/**
+ *
+ * @export
+ * @interface OptInStatus
+ */
+export interface OptInStatus {
+    /**
+     * Whether the tenant has opted into RBAC V2.
+     * @type {boolean}
+     * @memberof OptInStatus
+     */
+    'v2_opted_in': boolean;
+}
+/**
+ *
+ * @export
+ * @interface OptInUpdateRequest
+ */
+export interface OptInUpdateRequest {
+    /**
+     *
+     * @type {boolean}
+     * @memberof OptInUpdateRequest
+     */
+    'v2_opted_in'?: boolean;
 }
 /**
  *
@@ -2174,6 +2276,18 @@ export interface ServiceAccount {
      * @memberof ServiceAccount
      */
     'time_created'?: number;
+    /**
+     * Distinguishes a Service Access Token from a regular Service Account. Omitted entirely for regular Service Accounts, so an absent value must be treated as a regular Service Account. Note this is separate from \'type\', which stays \'service-account\' for both. The value is passed through from the identity service, whose current set is \'service_access_token\' or omitted; clients should tolerate an unrecognised value by treating it as a regular Service Account.
+     * @type {string}
+     * @memberof ServiceAccount
+     */
+    'service_account_type'?: ServiceAccountServiceAccountTypeEnum;
+    /**
+     * Unix timestamp at which a Service Access Token\'s credentials expire. Omitted for regular Service Accounts, which do not expire. Extended when the secret is rotated, so it is read live from the identity service and never cached.
+     * @type {number}
+     * @memberof ServiceAccount
+     */
+    'time_expires'?: number;
 }
 
 export const ServiceAccountTypeEnum = {
@@ -2181,6 +2295,11 @@ export const ServiceAccountTypeEnum = {
 } as const;
 
 export type ServiceAccountTypeEnum = typeof ServiceAccountTypeEnum[keyof typeof ServiceAccountTypeEnum];
+export const ServiceAccountServiceAccountTypeEnum = {
+    ServiceAccessToken: 'service_access_token'
+} as const;
+
+export type ServiceAccountServiceAccountTypeEnum = typeof ServiceAccountServiceAccountTypeEnum[keyof typeof ServiceAccountServiceAccountTypeEnum];
 
 /**
  *

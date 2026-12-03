@@ -1,13 +1,9 @@
-// @ts-ignore
 import type { AxiosPromise, AxiosInstance, AxiosRequestConfig, Method } from 'axios';
-// @ts-ignore
-import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-// @ts-ignore
-import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/dist/base';
-import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/dist/configuration';
+import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/common';
+import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/common';
+import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/base';
+import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/configuration';
 
-// @ts-ignore
 import type { CrossAccountRequestDetail, Error403 } from '../types';
 
 
@@ -72,7 +68,7 @@ const isGetCrossAccountRequestObjectParams = (params: [GetCrossAccountRequestPar
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const getCrossAccountRequestParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetCrossAccountRequestParams] | [string, GetCrossAccountRequestQueryByEnum, string, GetCrossAccountRequestApprovedOnlyEnum, AxiosRequestConfig])) => {
+export const getCrossAccountRequestParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([GetCrossAccountRequestParams] | [string, GetCrossAccountRequestQueryByEnum?, string?, GetCrossAccountRequestApprovedOnlyEnum?, AxiosRequestConfig?])) => {
     const params = isGetCrossAccountRequestObjectParams(config) ? config[0] : ['uuid', 'queryBy', 'account', 'approvedOnly', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as GetCrossAccountRequestParams;
     const { uuid, queryBy, account, approvedOnly, options = {} } = params;
     const localVarPath = `/cross-account-requests/{uuid}/`

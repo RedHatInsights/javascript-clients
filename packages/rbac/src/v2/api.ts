@@ -1,8 +1,20 @@
-/* tslint:disable */
-/* eslint-disable */
-import { APIFactory } from '@redhat-cloud-services/javascript-clients-shared/dist/utils';
-import { ApiConfig } from '@redhat-cloud-services/javascript-clients-shared/dist/common'
+import { APIFactory } from '@redhat-cloud-services/javascript-clients-shared/utils';
+import { ApiConfig } from '@redhat-cloud-services/javascript-clients-shared/common'
 import {
+    auditLogsList,
+    groupsAddPrincipals,
+    groupsCreate,
+    groupsDestroy,
+    groupsList,
+    groupsListPrincipals,
+    groupsRemovePrincipal,
+    groupsRemovePrincipals,
+    groupsRetrieve,
+    groupsUpdate,
+    permissionsList,
+    permissionsOptions,
+    principalsList,
+    principalsRead,
     roleBindingsBatchCreate,
     roleBindingsList,
     roleBindingsListBySubject,
@@ -17,13 +29,28 @@ import {
     workspacesList,
     workspacesMove,
     workspacesPatch,
+    workspacesQuery,
     workspacesRead,
     workspacesUpdate,
 
   } from './index';
 
 const endpointList = {
-      roleBindingsBatchCreate,
+      auditLogsList,
+    groupsAddPrincipals,
+    groupsCreate,
+    groupsDestroy,
+    groupsList,
+    groupsListPrincipals,
+    groupsRemovePrincipal,
+    groupsRemovePrincipals,
+    groupsRetrieve,
+    groupsUpdate,
+    permissionsList,
+    permissionsOptions,
+    principalsList,
+    principalsRead,
+    roleBindingsBatchCreate,
     roleBindingsList,
     roleBindingsListBySubject,
     roleBindingsUpdate,
@@ -37,6 +64,7 @@ const endpointList = {
     workspacesList,
     workspacesMove,
     workspacesPatch,
+    workspacesQuery,
     workspacesRead,
     workspacesUpdate,
 

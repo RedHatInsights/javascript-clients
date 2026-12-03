@@ -1,14 +1,10 @@
-// @ts-ignore
 import type { AxiosPromise, AxiosInstance, AxiosRequestConfig, Method } from 'axios';
-// @ts-ignore
-import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-// @ts-ignore
-import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/dist/base';
-import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/dist/configuration';
+import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/common';
+import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/common';
+import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/base';
+import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/configuration';
 
-// @ts-ignore
-import type { ProblemsProblem400, ProblemsProblem401, ProblemsProblem403, ProblemsProblem404, ProblemsProblem500, RolesBatchDeleteRolesRequest } from '../types';
+import type { GroupsDestroy400Response, ProblemsProblem401, ProblemsProblem403, ProblemsProblem404, ProblemsProblem500, RolesBatchDeleteRolesRequest } from '../types';
 
 
 export type RolesBatchDeleteParams = {
@@ -36,7 +32,7 @@ const isRolesBatchDeleteObjectParams = (params: [RolesBatchDeleteParams] | unkno
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const rolesBatchDeleteParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RolesBatchDeleteParams] | [RolesBatchDeleteRolesRequest, AxiosRequestConfig])) => {
+export const rolesBatchDeleteParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RolesBatchDeleteParams] | [RolesBatchDeleteRolesRequest, AxiosRequestConfig?])) => {
     const params = isRolesBatchDeleteObjectParams(config) ? config[0] : ['rolesBatchDeleteRolesRequest', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as RolesBatchDeleteParams;
     const { rolesBatchDeleteRolesRequest, options = {} } = params;
     const localVarPath = `/roles:batchDelete/`;
