@@ -1,3 +1,101 @@
+# 10.0.0 (2026-12-07)
+
+### 🚀 Features
+
+- ⚠️  **@redhat-cloud-services/rbac-client:** regenerate RBAC client for SAT API ([#680](https://github.com/RedHatInsights/javascript-clients/pull/680))
+
+### ⚠️  Breaking Changes
+
+- **@redhat-cloud-services/rbac-client:** regenerate RBAC client for SAT API  ([#680](https://github.com/RedHatInsights/javascript-clients/pull/680))
+  V2 types WorkspacesPagination and WorkspacesCreate400Response were removed.
+  * fix(@redhat-cloud-services/rbac-client): correct generated calls and union types
+  Preserve positional options and optional arguments, and render OpenAPI anyOf schemas as unions. Add focused RBAC regression tests.
+  * fix(@redhat-cloud-services/rbac-client): build shared package before unit tests"
+  R050	packages/rbac/jest.config.ts	packages/rbac/jest.config.js
+  M	packages/rbac/project.json
+  M	packages/rbac/src/.openapi-generator/FILES
+  M	packages/rbac/src/AddPrincipalToGroup/index.ts
+  M	packages/rbac/src/AddRoleToGroup/index.ts
+  M	packages/rbac/src/CreateCrossAccountRequests/index.ts
+  M	packages/rbac/src/CreateGroup/index.ts
+  M	packages/rbac/src/CreateRole/index.ts
+  M	packages/rbac/src/DeleteGroup/index.ts
+  M	packages/rbac/src/DeletePrincipalFromGroup/index.ts
+  M	packages/rbac/src/DeleteRole/index.ts
+  M	packages/rbac/src/DeleteRoleFromGroup/index.ts
+  M	packages/rbac/src/GetAuditlogs/index.ts
+  M	packages/rbac/src/GetCrossAccountRequest/index.ts
+  M	packages/rbac/src/GetGroup/index.ts
+  M	packages/rbac/src/GetOpenAPISpec/index.ts
+  M	packages/rbac/src/GetPrincipalAccess/index.ts
+  M	packages/rbac/src/GetPrincipalsFromGroup/index.ts
+  M	packages/rbac/src/GetRole/index.ts
+  M	packages/rbac/src/GetRoleAccess/index.ts
+  M	packages/rbac/src/GetStatus/index.ts
+  M	packages/rbac/src/ListCrossAccountRequests/index.ts
+  M	packages/rbac/src/ListGroups/index.ts
+  M	packages/rbac/src/ListPermissionOptions/index.ts
+  M	packages/rbac/src/ListPermissions/index.ts
+  M	packages/rbac/src/ListPrincipals/index.ts
+  M	packages/rbac/src/ListRoles/index.ts
+  M	packages/rbac/src/ListRolesForGroup/index.ts
+  A	packages/rbac/src/OptInEligibility/index.ts
+  A	packages/rbac/src/OptInStatus/index.ts
+  A	packages/rbac/src/OptInUpdate/index.ts
+  M	packages/rbac/src/PatchCrossAccountRequest/index.ts
+  M	packages/rbac/src/PatchRole/index.ts
+  M	packages/rbac/src/PutCrossAccountRequest/index.ts
+  M	packages/rbac/src/UpdateGroup/index.ts
+  M	packages/rbac/src/UpdateRole/index.ts
+  M	packages/rbac/src/api.ts
+  M	packages/rbac/src/index.ts
+  M	packages/rbac/src/types/index.ts
+  M	packages/rbac/src/v2/.openapi-generator/FILES
+  A	packages/rbac/src/v2/AuditLogsList/index.ts
+  A	packages/rbac/src/v2/GroupsAddPrincipals/index.ts
+  A	packages/rbac/src/v2/GroupsCreate/index.ts
+  A	packages/rbac/src/v2/GroupsDestroy/index.ts
+  A	packages/rbac/src/v2/GroupsList/index.ts
+  A	packages/rbac/src/v2/GroupsListPrincipals/index.ts
+  A	packages/rbac/src/v2/GroupsRemovePrincipal/index.ts
+  A	packages/rbac/src/v2/GroupsRemovePrincipals/index.ts
+  A	packages/rbac/src/v2/GroupsRetrieve/index.ts
+  A	packages/rbac/src/v2/GroupsUpdate/index.ts
+  A	packages/rbac/src/v2/PermissionsList/index.ts
+  A	packages/rbac/src/v2/PermissionsOptions/index.ts
+  A	packages/rbac/src/v2/PrincipalsList/index.ts
+  A	packages/rbac/src/v2/PrincipalsRead/index.ts
+  M	packages/rbac/src/v2/RoleBindingsBatchCreate/index.ts
+  M	packages/rbac/src/v2/RoleBindingsList/index.ts
+  M	packages/rbac/src/v2/RoleBindingsListBySubject/index.ts
+  M	packages/rbac/src/v2/RoleBindingsUpdate/index.ts
+  M	packages/rbac/src/v2/RolesBatchDelete/index.ts
+  M	packages/rbac/src/v2/RolesCreate/index.ts
+  M	packages/rbac/src/v2/RolesList/index.ts
+  M	packages/rbac/src/v2/RolesRead/index.ts
+  M	packages/rbac/src/v2/RolesUpdate/index.ts
+  M	packages/rbac/src/v2/WorkspacesCreate/index.ts
+  M	packages/rbac/src/v2/WorkspacesDelete/index.ts
+  M	packages/rbac/src/v2/WorkspacesList/index.ts
+  M	packages/rbac/src/v2/WorkspacesMove/index.ts
+  M	packages/rbac/src/v2/WorkspacesPatch/index.ts
+  A	packages/rbac/src/v2/WorkspacesQuery/index.ts
+  M	packages/rbac/src/v2/WorkspacesRead/index.ts
+  M	packages/rbac/src/v2/WorkspacesUpdate/index.ts
+  M	packages/rbac/src/v2/api.ts
+  M	packages/rbac/src/v2/index.ts
+  M	packages/rbac/src/v2/types/index.ts
+  A	packages/rbac/tests/param-creators.test.ts
+  M	packages/rbac/tsconfig.spec.json
+  M	src/main/resources/typescript-axios-webpack-module-federation/coreApi.mustache
+  M	src/main/resources/typescript-axios-webpack-module-federation/indexTypes.mustache
+  M	src/main/resources/typescript-axios-webpack-module-federation/model.mustache
+  A	src/main/resources/typescript-axios-webpack-module-federation/modelAnyOf.mustache
+
+### ❤️ Thank You
+
+- alex @aferd
+
 ## 9.0.18 (2026-11-12)
 
 ### 🩹 Fixes
