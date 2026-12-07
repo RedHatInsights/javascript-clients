@@ -1,23 +1,28 @@
 import lint from '@commitlint/lint';
+import load from '@commitlint/load';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
-import { createRequire } from 'node:module';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const require = createRequire(import.meta.url);
 
-const config = require('./commitlint.config');
+// Load the config the same way the CLI does: resolves `extends`
+// (@commitlint/config-conventional) and parser opts, so tests exercise the
+// full production rule set, not just the rules defined locally.
+const loaded = await load({}, { cwd: __dirname });
 
-// Use the conventional-commits parser opts that support the ! breaking marker.
-// In production, commitlint loads these from @commitlint/config-conventional.
-const parserOpts = {
-  headerPattern: /^(\w*)(?:\((.*)\))?!?: (.*)$/,
-  headerCorrespondence: ['type', 'scope', 'subject'],
-};
+// Mirror @commitlint/cli's selectParserOpts
+const parserOpts =
+  loaded.parserPreset && typeof loaded.parserPreset.parserOpts === 'object'
+    ? loaded.parserPreset.parserOpts
+    : {};
 
 const lintMessage = (message) =>
-  lint(message, config.rules, { plugins: config.plugins, parserOpts });
+  lint(message, loaded.rules, {
+    parserOpts,
+    plugins: loaded.plugins ?? {},
+    defaultIgnores: true,
+  });
 
 describe('commitlint scope-full-name-for-versioning', () => {
   describe('valid commits', () => {
@@ -45,6 +50,30 @@ describe('commitlint scope-full-name-for-versioning', () => {
     it('breaking with full project name (BREAKING CHANGE footer)', async () => {
       const result = await lintMessage(
         'feat(@redhat-cloud-services/rbac-client): remove v1\n\nBREAKING CHANGE: removes v1 API'
+      );
+      expect(result.valid).toBe(true);
+    });
+
+    // Regression: GitHub squash merges append commit bullets after the
+    // BREAKING CHANGE footer; the parser treats everything after that token
+    // as footer, so long lines there must not fail footer-max-line-length (#680).
+    it('squash merge with BREAKING CHANGE footer followed by long lines', async () => {
+      const result = await lintMessage(
+        [
+          'feat(@redhat-cloud-services/rbac-client)!: regenerate RBAC client for SAT API (#680)',
+          '',
+          '* feat(@redhat-cloud-services/rbac-client)!: regenerate client from current RBAC OpenAPI',
+          '',
+          'Regenerate V1 and V2 clients for SAT service-account subtypes and filters.',
+          '',
+          'BREAKING CHANGE: V2 types WorkspacesPagination and WorkspacesCreate400Response were removed.',
+          '',
+          '* fix(@redhat-cloud-services/rbac-client): correct generated calls and union types',
+          '',
+          'Preserve positional options and optional arguments, and render OpenAPI anyOf schemas as unions. Add focused RBAC regression tests.',
+          '',
+          '* fix(@redhat-cloud-services/rbac-client): build shared package before unit tests',
+        ].join('\n')
       );
       expect(result.valid).toBe(true);
     });
