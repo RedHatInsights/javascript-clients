@@ -23,6 +23,10 @@ module.exports = {
     'scope-case': [0],
     'body-max-length': [0],
     'body-max-line-length': [0],
+    // GitHub squash merges append commit bullets after BREAKING CHANGE footers;
+    // the parser treats everything after that token as footer, so those lines
+    // routinely exceed the conventional 100-char limit.
+    'footer-max-line-length': [0],
     'header-max-length': [2, 'always', 256],
     'scope-full-name-for-versioning': [2, 'always'],
   },
