@@ -1,7 +1,5 @@
-/* tslint:disable */
-/* eslint-disable */
-import { APIFactory } from '@redhat-cloud-services/javascript-clients-shared/dist/utils';
-import { ApiConfig } from '@redhat-cloud-services/javascript-clients-shared/dist/common'
+import { APIFactory } from '@redhat-cloud-services/javascript-clients-shared/utils';
+import { ApiConfig } from '@redhat-cloud-services/javascript-clients-shared/common'
 import {
     addPrincipalToGroup,
     addRoleToGroup,
@@ -28,6 +26,9 @@ import {
     listPrincipals,
     listRoles,
     listRolesForGroup,
+    optInEligibility,
+    optInStatus,
+    optInUpdate,
     patchCrossAccountRequest,
     patchRole,
     putCrossAccountRequest,
@@ -62,6 +63,9 @@ const endpointList = {
     listPrincipals,
     listRoles,
     listRolesForGroup,
+    optInEligibility,
+    optInStatus,
+    optInUpdate,
     patchCrossAccountRequest,
     patchRole,
     putCrossAccountRequest,

@@ -1,13 +1,9 @@
-// @ts-ignore
 import type { AxiosPromise, AxiosInstance, AxiosRequestConfig, Method } from 'axios';
-// @ts-ignore
-import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-// @ts-ignore
-import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/dist/base';
-import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/dist/configuration';
+import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/common';
+import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/common';
+import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/base';
+import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/configuration';
 
-// @ts-ignore
 import type { CrossAccountRequestIn, CrossAccountRequestOut, Error403 } from '../types';
 
 
@@ -37,7 +33,7 @@ const isCreateCrossAccountRequestsObjectParams = (params: [CreateCrossAccountReq
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const createCrossAccountRequestsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([CreateCrossAccountRequestsParams] | [CrossAccountRequestIn, AxiosRequestConfig])) => {
+export const createCrossAccountRequestsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([CreateCrossAccountRequestsParams] | [CrossAccountRequestIn, AxiosRequestConfig?])) => {
     const params = isCreateCrossAccountRequestsObjectParams(config) ? config[0] : ['crossAccountRequestIn', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as CreateCrossAccountRequestsParams;
     const { crossAccountRequestIn, options = {} } = params;
     const localVarPath = `/cross-account-requests/`;

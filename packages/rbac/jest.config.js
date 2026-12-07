@@ -1,11 +1,10 @@
-/* eslint-disable */
-export default {
+module.exports = {
   displayName: 'rbac-client',
   preset: '../../jest.preset.js',
   transform: {
-    '^.+\\.[tj]s$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.spec.json' }],
+    '^.+\\.ts$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.spec.json' }],
   },
   moduleFileExtensions: ['ts', 'js', 'html'],
   coverageDirectory: '../../coverage/packages/rbac',
-  testPathIgnorePatterns: ['/node_modules/','/tests/integration/'],
+  testPathIgnorePatterns: ['/node_modules/', '/tests/integration/'],
 };

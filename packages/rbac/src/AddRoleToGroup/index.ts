@@ -1,13 +1,9 @@
-// @ts-ignore
 import type { AxiosPromise, AxiosInstance, AxiosRequestConfig, Method } from 'axios';
-// @ts-ignore
-import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-// @ts-ignore
-import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/dist/base';
-import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/dist/configuration';
+import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/common';
+import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/common';
+import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/base';
+import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/configuration';
 
-// @ts-ignore
 import type { AddRoleToGroup200Response, Error403, GroupRoleIn } from '../types';
 
 
@@ -43,7 +39,7 @@ const isAddRoleToGroupObjectParams = (params: [AddRoleToGroupParams] | unknown[]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const addRoleToGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([AddRoleToGroupParams] | [string, GroupRoleIn, AxiosRequestConfig])) => {
+export const addRoleToGroupParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([AddRoleToGroupParams] | [string, GroupRoleIn, AxiosRequestConfig?])) => {
     const params = isAddRoleToGroupObjectParams(config) ? config[0] : ['uuid', 'groupRoleIn', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as AddRoleToGroupParams;
     const { uuid, groupRoleIn, options = {} } = params;
     const localVarPath = `/groups/{uuid}/roles/`

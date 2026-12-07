@@ -1,13 +1,9 @@
-// @ts-ignore
 import type { AxiosPromise, AxiosInstance, AxiosRequestConfig, Method } from 'axios';
-// @ts-ignore
-import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-// @ts-ignore
-import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/dist/base';
-import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/dist/configuration';
+import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/common';
+import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/common';
+import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/base';
+import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/configuration';
 
-// @ts-ignore
 import type { ProblemsProblem400, ProblemsProblem401, ProblemsProblem403, ProblemsProblem500, Role, RolesCreateOrUpdateRoleRequest } from '../types';
 
 
@@ -43,7 +39,7 @@ const isRolesCreateObjectParams = (params: [RolesCreateParams] | unknown[]): par
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const rolesCreateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RolesCreateParams] | [RolesCreateOrUpdateRoleRequest, string, AxiosRequestConfig])) => {
+export const rolesCreateParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([RolesCreateParams] | [RolesCreateOrUpdateRoleRequest, string?, AxiosRequestConfig?])) => {
     const params = isRolesCreateObjectParams(config) ? config[0] : ['rolesCreateOrUpdateRoleRequest', 'fields', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as RolesCreateParams;
     const { rolesCreateOrUpdateRoleRequest, fields, options = {} } = params;
     const localVarPath = `/roles/`;

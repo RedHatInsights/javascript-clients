@@ -26,6 +26,9 @@ ListPermissions/index.ts
 ListPrincipals/index.ts
 ListRoles/index.ts
 ListRolesForGroup/index.ts
+OptInEligibility/index.ts
+OptInStatus/index.ts
+OptInUpdate/index.ts
 PatchCrossAccountRequest/index.ts
 PatchRole/index.ts
 PutCrossAccountRequest/index.ts

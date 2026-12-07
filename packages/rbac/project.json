@@ -45,9 +45,10 @@
     },
     "test": {
       "executor": "@nx/jest:jest",
+      "dependsOn": ["^build"],
       "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
       "options": {
-        "jestConfig": "packages/rbac/jest.config.ts"
+        "jestConfig": "packages/rbac/jest.config.js"
       }
     },
     "integration-v1": {

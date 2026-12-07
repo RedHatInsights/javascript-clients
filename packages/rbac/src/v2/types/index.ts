@@ -1,6 +1,133 @@
 /**
  *
  * @export
+ * @interface AuditLog
+ */
+export interface AuditLog {
+    /**
+     * Timestamp of when the audited action occurred
+     * @type {string}
+     * @memberof AuditLog
+     */
+    'created'?: string;
+    /**
+     * Username of the principal that performed the action
+     * @type {string}
+     * @memberof AuditLog
+     */
+    'principal_username'?: string;
+    /**
+     * Human readable description of the audited action
+     * @type {string}
+     * @memberof AuditLog
+     */
+    'description'?: string;
+    /**
+     *
+     * @type {AuditLogResourceType}
+     * @memberof AuditLog
+     */
+    'resource_type'?: AuditLogResourceType;
+    /**
+     *
+     * @type {string}
+     * @memberof AuditLog
+     */
+    'resource_id'?: string | null;
+    /**
+     *
+     * @type {AuditLogAction}
+     * @memberof AuditLog
+     */
+    'action'?: AuditLogAction;
+    /**
+     *
+     * @type {AuditLogSource}
+     * @memberof AuditLog
+     */
+    'source'?: AuditLogSource | null;
+}
+
+
+/**
+ * Action recorded by an audit log entry
+ * @export
+ * @enum {string}
+ */
+
+export const AuditLogAction = {
+    Delete: 'delete',
+    Add: 'add',
+    Edit: 'edit',
+    Create: 'create',
+    Remove: 'remove',
+    Read: 'read'
+} as const;
+
+export type AuditLogAction = typeof AuditLogAction[keyof typeof AuditLogAction];
+
+
+/**
+ * Type of resource an audit log entry refers to
+ * @export
+ * @enum {string}
+ */
+
+export const AuditLogResourceType = {
+    Group: 'group',
+    GroupV2: 'group_v2',
+    Role: 'role',
+    RoleV2: 'role_v2',
+    User: 'user',
+    Permission: 'permission',
+    Workspace: 'workspace',
+    RoleBinding: 'role_binding'
+} as const;
+
+export type AuditLogResourceType = typeof AuditLogResourceType[keyof typeof AuditLogResourceType];
+
+
+/**
+ * Origin of the request that produced the audit log entry. null for ordinary API requests.
+ * @export
+ * @enum {string}
+ */
+
+export const AuditLogSource = {
+    AiAssistant: 'ai_assistant'
+} as const;
+
+export type AuditLogSource = typeof AuditLogSource[keyof typeof AuditLogSource];
+
+
+/**
+ *
+ * @export
+ * @interface AuditLogsList200Response
+ */
+export interface AuditLogsList200Response {
+    /**
+     *
+     * @type {CursorPaginationMeta}
+     * @memberof AuditLogsList200Response
+     */
+    'meta': CursorPaginationMeta;
+    /**
+     *
+     * @type {CursorPaginationLinks}
+     * @memberof AuditLogsList200Response
+     */
+    'links': CursorPaginationLinks;
+    /**
+     *
+     * @type {Array<AuditLog>}
+     * @memberof AuditLogsList200Response
+     */
+    'data': Array<AuditLog>;
+}
+/**
+ *
+ * @export
  * @interface CursorPaginationLinks
  */
 export interface CursorPaginationLinks {
@@ -24,7 +151,7 @@ export interface CursorPaginationLinks {
  */
 export interface CursorPaginationMeta {
     /**
-     * Limit for pagination. Controls the maximum number of items returned. Use -1 to return all objects.
+     * Limit for pagination. Controls the maximum number of items returned. Default: 10. Use -1 to return all objects in a single response.  Maximum values (enforced server-side, not in schema): - Workspaces: 3000 - All other list endpoints: 1000
      * @type {number}
      * @memberof CursorPaginationMeta
      */
@@ -45,6 +172,241 @@ export const ExcludeSources = {
 export type ExcludeSources = typeof ExcludeSources[keyof typeof ExcludeSources];
 
 
+/**
+ * Group scope filter for controlling group visibility
+ * @export
+ * @enum {string}
+ */
+
+export const GroupScope = {
+    OrgId: 'org_id',
+    Principal: 'principal'
+} as const;
+
+export type GroupScope = typeof GroupScope[keyof typeof GroupScope];
+
+
+/**
+ * Principals to add to a group. At least one of usernames or service_accounts must be present and non-empty; an empty object is rejected.
+ * @export
+ * @type GroupsAddPrincipalsInput
+ */
+export type GroupsAddPrincipalsInput = GroupsAddServiceAccountsInput | GroupsAddUsernamesInput;
+
+/**
+ * Add principals by service account client ID. usernames may also be supplied.
+ * @export
+ * @interface GroupsAddServiceAccountsInput
+ */
+export interface GroupsAddServiceAccountsInput {
+    /**
+     * Usernames to add. At most 100 unique identifiers are allowed after deduplication.
+     * @type {Array<string>}
+     * @memberof GroupsAddServiceAccountsInput
+     */
+    'usernames'?: Array<string>;
+    /**
+     * Service account client IDs to add. Must contain at least one item. At most 100 unique identifiers are allowed after deduplication.
+     * @type {Array<string>}
+     * @memberof GroupsAddServiceAccountsInput
+     */
+    'service_accounts': Array<string>;
+}
+/**
+ * Add principals by username. service_accounts may also be supplied.
+ * @export
+ * @interface GroupsAddUsernamesInput
+ */
+export interface GroupsAddUsernamesInput {
+    /**
+     * Usernames to add. Must contain at least one item. At most 100 unique identifiers are allowed after deduplication.
+     * @type {Array<string>}
+     * @memberof GroupsAddUsernamesInput
+     */
+    'usernames': Array<string>;
+    /**
+     * Service account client IDs to add. At most 100 unique identifiers are allowed after deduplication.
+     * @type {Array<string>}
+     * @memberof GroupsAddUsernamesInput
+     */
+    'service_accounts'?: Array<string>;
+}
+/**
+ *
+ * @export
+ * @type GroupsCreate400Response
+ */
+export type GroupsCreate400Response = ProblemsProblem400 | ProblemsProblem400AlreadyExists;
+
+/**
+ *
+ * @export
+ * @type GroupsDestroy400Response
+ */
+export type GroupsDestroy400Response = ProblemsProblem400 | ProblemsProblem400ProtectedObject;
+
+/**
+ *
+ * @export
+ * @interface GroupsGroup
+ */
+export interface GroupsGroup {
+    /**
+     *
+     * @type {string}
+     * @memberof GroupsGroup
+     */
+    'uuid': string;
+    /**
+     * Name of the group
+     * @type {string}
+     * @memberof GroupsGroup
+     */
+    'name': string;
+    /**
+     * Description of the group
+     * @type {string}
+     * @memberof GroupsGroup
+     */
+    'description'?: string;
+    /**
+     * Number of user principals in the group (does not count service accounts, matching V1 principalCount semantics)
+     * @type {number}
+     * @memberof GroupsGroup
+     */
+    'principal_count': number;
+    /**
+     * Number of roles assigned to this group via role bindings
+     * @type {number}
+     * @memberof GroupsGroup
+     */
+    'role_count': number;
+    /**
+     * 2019-01-21T17:32:28Z
+     * @type {string}
+     * @memberof GroupsGroup
+     */
+    'created': string;
+    /**
+     * 2019-01-21T17:32:28Z
+     * @type {string}
+     * @memberof GroupsGroup
+     */
+    'modified': string;
+    /**
+     * Whether this is a system-managed group
+     * @type {boolean}
+     * @memberof GroupsGroup
+     */
+    'system': boolean;
+    /**
+     * Whether this is the platform default group
+     * @type {boolean}
+     * @memberof GroupsGroup
+     */
+    'platform_default': boolean;
+    /**
+     * Whether this is the admin default group
+     * @type {boolean}
+     * @memberof GroupsGroup
+     */
+    'admin_default': boolean;
+}
+/**
+ *
+ * @export
+ * @interface GroupsGroupInput
+ */
+export interface GroupsGroupInput {
+    /**
+     * Name of the group
+     * @type {string}
+     * @memberof GroupsGroupInput
+     */
+    'name': string;
+    /**
+     * Description of the group
+     * @type {string}
+     * @memberof GroupsGroupInput
+     */
+    'description'?: string;
+}
+/**
+ *
+ * @export
+ * @interface GroupsGroupListResponse
+ */
+export interface GroupsGroupListResponse {
+    /**
+     *
+     * @type {OffsetPaginationMeta}
+     * @memberof GroupsGroupListResponse
+     */
+    'meta': OffsetPaginationMeta;
+    /**
+     *
+     * @type {OffsetPaginationLinks}
+     * @memberof GroupsGroupListResponse
+     */
+    'links': OffsetPaginationLinks;
+    /**
+     *
+     * @type {Array<GroupsGroup>}
+     * @memberof GroupsGroupListResponse
+     */
+    'data': Array<GroupsGroup>;
+}
+/**
+ *
+ * @export
+ * @interface GroupsPrincipalListResponse
+ */
+export interface GroupsPrincipalListResponse {
+    /**
+     *
+     * @type {OffsetPaginationMeta}
+     * @memberof GroupsPrincipalListResponse
+     */
+    'meta': OffsetPaginationMeta;
+    /**
+     *
+     * @type {OffsetPaginationLinks}
+     * @memberof GroupsPrincipalListResponse
+     */
+    'links': OffsetPaginationLinks;
+    /**
+     *
+     * @type {Array<Principal>}
+     * @memberof GroupsPrincipalListResponse
+     */
+    'data': Array<Principal>;
+}
+/**
+ *
+ * @export
+ * @type GroupsUpdate400Response
+ */
+export type GroupsUpdate400Response = ProblemsProblem400 | ProblemsProblem400AlreadyExists | ProblemsProblem400ProtectedObject;
+
+/**
+ *
+ * @export
+ * @interface OffsetPagination
+ */
+export interface OffsetPagination {
+    /**
+     *
+     * @type {OffsetPaginationMeta}
+     * @memberof OffsetPagination
+     */
+    'meta': OffsetPaginationMeta;
+    /**
+     *
+     * @type {OffsetPaginationLinks}
+     * @memberof OffsetPagination
+     */
+    'links': OffsetPaginationLinks;
+}
 /**
  *
  * @export
@@ -89,7 +451,7 @@ export interface OffsetPaginationMeta {
      */
     'count': number;
     /**
-     * Limit for pagination. Controls the maximum number of items returned. Use -1 to return all objects.
+     * Limit for pagination. Controls the maximum number of items returned. Default: 10. Use -1 to return all objects in a single response.  Maximum values (enforced server-side, not in schema): - Workspaces: 3000 - All other list endpoints: 1000
      * @type {number}
      * @memberof OffsetPaginationMeta
      */
@@ -112,20 +474,242 @@ export interface Permission {
      * @type {string}
      * @memberof Permission
      */
+    'application'?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof Permission
+     */
+    'resource_type'?: string;
+    /**
+     * The action allowed by this permission (e.g. \'read\', \'create\', \'delete\', \'update\'). Equivalent to `verb` in the v1 API.
+     * @type {string}
+     * @memberof Permission
+     */
+    'operation'?: string;
+    /**
+     * The full permission string, e.g. \'rbac:workspace:read\'.
+     * @type {string}
+     * @memberof Permission
+     */
+    'permission'?: string;
+    /**
+     * A description of what this permission grants access to.
+     * @type {string}
+     * @memberof Permission
+     */
+    'description'?: string;
+    /**
+     * List of other permission strings that are required alongside this one.
+     * @type {Array<string>}
+     * @memberof Permission
+     */
+    'requires'?: Array<string>;
+}
+/**
+ * Permission data for role create and update operations. Unlike `Permission`, all fields are required.
+ * @export
+ * @interface PermissionWrite
+ */
+export interface PermissionWrite {
+    /**
+     *
+     * @type {string}
+     * @memberof PermissionWrite
+     */
     'application': string;
     /**
      *
      * @type {string}
-     * @memberof Permission
+     * @memberof PermissionWrite
      */
     'resource_type': string;
     /**
-     *
+     * The action allowed by this permission (e.g. \'read\', \'create\', \'delete\', \'update\'). Equivalent to `verb` in the v1 API.
      * @type {string}
-     * @memberof Permission
+     * @memberof PermissionWrite
      */
     'operation': string;
 }
+/**
+ *
+ * @export
+ * @interface PermissionsPermissionListResponse
+ */
+export interface PermissionsPermissionListResponse {
+    /**
+     *
+     * @type {OffsetPaginationMeta}
+     * @memberof PermissionsPermissionListResponse
+     */
+    'meta': OffsetPaginationMeta;
+    /**
+     *
+     * @type {OffsetPaginationLinks}
+     * @memberof PermissionsPermissionListResponse
+     */
+    'links': OffsetPaginationLinks;
+    /**
+     * List of permissions
+     * @type {Array<Permission>}
+     * @memberof PermissionsPermissionListResponse
+     */
+    'data': Array<Permission>;
+}
+/**
+ *
+ * @export
+ * @interface PermissionsPermissionOptionsResponse
+ */
+export interface PermissionsPermissionOptionsResponse {
+    /**
+     *
+     * @type {OffsetPaginationMeta}
+     * @memberof PermissionsPermissionOptionsResponse
+     */
+    'meta': OffsetPaginationMeta;
+    /**
+     *
+     * @type {OffsetPaginationLinks}
+     * @memberof PermissionsPermissionOptionsResponse
+     */
+    'links': OffsetPaginationLinks;
+    /**
+     * List of distinct values for the requested field
+     * @type {Array<string>}
+     * @memberof PermissionsPermissionOptionsResponse
+     */
+    'data': Array<string>;
+}
+/**
+ *
+ * @export
+ * @interface Principal
+ */
+export interface Principal {
+    /**
+     *
+     * @type {string}
+     * @memberof Principal
+     */
+    'uuid': string;
+    /**
+     * Username of the principal
+     * @type {string}
+     * @memberof Principal
+     */
+    'username': string;
+    /**
+     *
+     * @type {PrincipalType}
+     * @memberof Principal
+     */
+    'type': PrincipalType;
+    /**
+     * External user ID. null for service accounts.
+     * @type {string}
+     * @memberof Principal
+     */
+    'user_id': string | null;
+    /**
+     * Service account client ID. null for users.
+     * @type {string}
+     * @memberof Principal
+     */
+    'service_account_id': string | null;
+    /**
+     * Sub-kind of a service account, as reported by the identity service: \"service_access_token\" for a service access token. null for users, for ordinary service accounts, and for service accounts whose sub-kind has not been learned from the identity service yet -- treat null as an ordinary service account. `type` stays \"service-account\" for both kinds, so this is the only discriminator.
+     * @type {string}
+     * @memberof Principal
+     */
+    'service_account_type': string | null;
+    /**
+     * Number of groups the principal belongs to
+     * @type {number}
+     * @memberof Principal
+     */
+    'group_count': number;
+    /**
+     * Display name of the service account. Only present for service-account principals.
+     * @type {string}
+     * @memberof Principal
+     */
+    'display_name'?: string;
+    /**
+     * Description of the service account. Only present for service-account principals.
+     * @type {string}
+     * @memberof Principal
+     */
+    'description'?: string | null;
+    /**
+     * Owner username of the service account. Only present for service-account principals.
+     * @type {string}
+     * @memberof Principal
+     */
+    'owner'?: string;
+    /**
+     * Unix timestamp when the service account was created. Only present for service-account principals.
+     * @type {number}
+     * @memberof Principal
+     */
+    'time_created'?: number;
+}
+
+
+/**
+ *
+ * @export
+ * @interface PrincipalListResponse
+ */
+export interface PrincipalListResponse {
+    /**
+     *
+     * @type {OffsetPaginationMeta}
+     * @memberof PrincipalListResponse
+     */
+    'meta': OffsetPaginationMeta;
+    /**
+     *
+     * @type {OffsetPaginationLinks}
+     * @memberof PrincipalListResponse
+     */
+    'links': OffsetPaginationLinks;
+    /**
+     *
+     * @type {Array<Principal>}
+     * @memberof PrincipalListResponse
+     */
+    'data': Array<Principal>;
+}
+/**
+ * Principal type
+ * @export
+ * @enum {string}
+ */
+
+export const PrincipalType = {
+    User: 'user',
+    ServiceAccount: 'service-account'
+} as const;
+
+export type PrincipalType = typeof PrincipalType[keyof typeof PrincipalType];
+
+
+/**
+ * Principal type filter for listing principals. Extends PrincipalType with \'all\' to return both users and service accounts.
+ * @export
+ * @enum {string}
+ */
+
+export const PrincipalTypeFilter = {
+    User: 'user',
+    ServiceAccount: 'service-account',
+    All: 'all'
+} as const;
+
+export type PrincipalTypeFilter = typeof PrincipalTypeFilter[keyof typeof PrincipalTypeFilter];
+
+
 /**
  *
  * @export
@@ -233,6 +817,60 @@ export const ProblemsProblem400AlreadyExistsStatusEnum = {
 } as const;
 
 export type ProblemsProblem400AlreadyExistsStatusEnum = typeof ProblemsProblem400AlreadyExistsStatusEnum[keyof typeof ProblemsProblem400AlreadyExistsStatusEnum];
+
+/**
+ *
+ * @export
+ * @interface ProblemsProblem400ProtectedObject
+ */
+export interface ProblemsProblem400ProtectedObject {
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem400ProtectedObject
+     */
+    'type': ProblemsProblem400ProtectedObjectTypeEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem400ProtectedObject
+     */
+    'title': ProblemsProblem400ProtectedObjectTitleEnum;
+    /**
+     *
+     * @type {number}
+     * @memberof ProblemsProblem400ProtectedObject
+     */
+    'status'?: ProblemsProblem400ProtectedObjectStatusEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem400ProtectedObject
+     */
+    'detail'?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem400ProtectedObject
+     */
+    'instance'?: string;
+}
+
+export const ProblemsProblem400ProtectedObjectTypeEnum = {
+    HttpProjectKesselOrgProblemsProtectedInternalObject: 'http://project-kessel.org/problems/protected-internal-object'
+} as const;
+
+export type ProblemsProblem400ProtectedObjectTypeEnum = typeof ProblemsProblem400ProtectedObjectTypeEnum[keyof typeof ProblemsProblem400ProtectedObjectTypeEnum];
+export const ProblemsProblem400ProtectedObjectTitleEnum = {
+    AnInternalObjectCannotBeModified: 'An internal object cannot be modified.'
+} as const;
+
+export type ProblemsProblem400ProtectedObjectTitleEnum = typeof ProblemsProblem400ProtectedObjectTitleEnum[keyof typeof ProblemsProblem400ProtectedObjectTitleEnum];
+export const ProblemsProblem400ProtectedObjectStatusEnum = {
+    NUMBER_400: 400
+} as const;
+
+export type ProblemsProblem400ProtectedObjectStatusEnum = typeof ProblemsProblem400ProtectedObjectStatusEnum[keyof typeof ProblemsProblem400ProtectedObjectStatusEnum];
 
 /**
  *
@@ -386,7 +1024,7 @@ export const ProblemsProblem404TypeEnum = {
 
 export type ProblemsProblem404TypeEnum = typeof ProblemsProblem404TypeEnum[keyof typeof ProblemsProblem404TypeEnum];
 export const ProblemsProblem404TitleEnum = {
-    ResourceWasNotFound: 'Resource was not found'
+    NotFound: 'Not found.'
 } as const;
 
 export type ProblemsProblem404TitleEnum = typeof ProblemsProblem404TitleEnum[keyof typeof ProblemsProblem404TitleEnum];
@@ -395,6 +1033,60 @@ export const ProblemsProblem404StatusEnum = {
 } as const;
 
 export type ProblemsProblem404StatusEnum = typeof ProblemsProblem404StatusEnum[keyof typeof ProblemsProblem404StatusEnum];
+
+/**
+ *
+ * @export
+ * @interface ProblemsProblem409
+ */
+export interface ProblemsProblem409 {
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem409
+     */
+    'type': ProblemsProblem409TypeEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem409
+     */
+    'title': ProblemsProblem409TitleEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem409
+     */
+    'detail': string;
+    /**
+     *
+     * @type {number}
+     * @memberof ProblemsProblem409
+     */
+    'status'?: ProblemsProblem409StatusEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem409
+     */
+    'instance'?: string;
+}
+
+export const ProblemsProblem409TypeEnum = {
+    HttpProjectKesselOrgProblemsConflict: 'http://project-kessel.org/problems/conflict'
+} as const;
+
+export type ProblemsProblem409TypeEnum = typeof ProblemsProblem409TypeEnum[keyof typeof ProblemsProblem409TypeEnum];
+export const ProblemsProblem409TitleEnum = {
+    Conflict: 'Conflict.'
+} as const;
+
+export type ProblemsProblem409TitleEnum = typeof ProblemsProblem409TitleEnum[keyof typeof ProblemsProblem409TitleEnum];
+export const ProblemsProblem409StatusEnum = {
+    NUMBER_409: 409
+} as const;
+
+export type ProblemsProblem409StatusEnum = typeof ProblemsProblem409StatusEnum[keyof typeof ProblemsProblem409StatusEnum];
 
 /**
  *
@@ -453,6 +1145,60 @@ export type ProblemsProblem500StatusEnum = typeof ProblemsProblem500StatusEnum[k
 /**
  *
  * @export
+ * @interface ProblemsProblem503
+ */
+export interface ProblemsProblem503 {
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem503
+     */
+    'type': ProblemsProblem503TypeEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem503
+     */
+    'title': ProblemsProblem503TitleEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem503
+     */
+    'detail': string;
+    /**
+     *
+     * @type {number}
+     * @memberof ProblemsProblem503
+     */
+    'status'?: ProblemsProblem503StatusEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof ProblemsProblem503
+     */
+    'instance'?: string;
+}
+
+export const ProblemsProblem503TypeEnum = {
+    HttpProjectKesselOrgProblemsServiceUnavailable: 'http://project-kessel.org/problems/service-unavailable'
+} as const;
+
+export type ProblemsProblem503TypeEnum = typeof ProblemsProblem503TypeEnum[keyof typeof ProblemsProblem503TypeEnum];
+export const ProblemsProblem503TitleEnum = {
+    ADownstreamDependencyIsTemporarilyUnavailablePleaseRetryShortly: 'A downstream dependency is temporarily unavailable. Please retry shortly.'
+} as const;
+
+export type ProblemsProblem503TitleEnum = typeof ProblemsProblem503TitleEnum[keyof typeof ProblemsProblem503TitleEnum];
+export const ProblemsProblem503StatusEnum = {
+    NUMBER_503: 503
+} as const;
+
+export type ProblemsProblem503StatusEnum = typeof ProblemsProblem503StatusEnum[keyof typeof ProblemsProblem503StatusEnum];
+
+/**
+ *
+ * @export
  * @enum {string}
  */
 
@@ -463,7 +1209,10 @@ export const ProblemsProblemType = {
     InternalError: 'http://project-kessel.org/problems/internal-error',
     InvalidRequest: 'http://project-kessel.org/problems/invalid-request',
     AlreadyExists: 'http://project-kessel.org/problems/already-exists',
-    WorkspaceNotEmpty: 'http://project-kessel.org/problems/workspace-not-empty'
+    WorkspaceNotEmpty: 'http://project-kessel.org/problems/workspace-not-empty',
+    ServiceUnavailable: 'http://project-kessel.org/problems/service-unavailable',
+    Conflict: 'http://project-kessel.org/problems/conflict',
+    ProtectedInternalObject: 'http://project-kessel.org/problems/protected-internal-object'
 } as const;
 
 export type ProblemsProblemType = typeof ProblemsProblemType[keyof typeof ProblemsProblemType];
@@ -574,7 +1323,19 @@ export interface Role {
      */
     'permissions_count'?: number;
     /**
+     * Timestamp of when the role was created
+     * @type {string}
+     * @memberof Role
+     */
+    'created'?: string;
+    /**
      * Timestamp of when the role was last modified
+     * @type {string}
+     * @memberof Role
+     */
+    'modified'?: string;
+    /**
+     * Timestamp of when the role was last modified (deprecated, use modified)
      * @type {string}
      * @memberof Role
      */
@@ -935,41 +1696,17 @@ export interface RoleBindingsRoleBindingBySubject {
 /**
  * Subject of the role binding
  * @export
- * @interface RoleBindingsRoleBindingBySubjectSubject
+ * @type RoleBindingsRoleBindingBySubjectSubject
  */
-export interface RoleBindingsRoleBindingBySubjectSubject {
-    /**
-     *
-     * @type {string}
-     * @memberof RoleBindingsRoleBindingBySubjectSubject
-     */
-    'id'?: string;
-    /**
-     * Type of subject
-     * @type {string}
-     * @memberof RoleBindingsRoleBindingBySubjectSubject
-     */
-    'type': string;
-}
+export type RoleBindingsRoleBindingBySubjectSubject = RoleBindingsGroupSubject | RoleBindingsUserSubject;
+
 /**
  * The subject (user or group) that is granted the role
  * @export
- * @interface RoleBindingsRoleBindingSubject
+ * @type RoleBindingsRoleBindingSubject
  */
-export interface RoleBindingsRoleBindingSubject {
-    /**
-     *
-     * @type {string}
-     * @memberof RoleBindingsRoleBindingSubject
-     */
-    'id'?: string;
-    /**
-     * Type of subject
-     * @type {string}
-     * @memberof RoleBindingsRoleBindingSubject
-     */
-    'type': string;
-}
+export type RoleBindingsRoleBindingSubject = RoleBindingsGroupSubject | RoleBindingsUserSubject;
+
 /**
  * Request body for updating role bindings - contains the new roles to assign
  * @export
@@ -1036,6 +1773,20 @@ export const RoleBindingsUserSubjectTypeEnum = {
 export type RoleBindingsUserSubjectTypeEnum = typeof RoleBindingsUserSubjectTypeEnum[keyof typeof RoleBindingsUserSubjectTypeEnum];
 
 /**
+ * Role name matching discriminator for the role_names filter
+ * @export
+ * @enum {string}
+ */
+
+export const RoleDiscriminator = {
+    Any: 'any',
+    All: 'all'
+} as const;
+
+export type RoleDiscriminator = typeof RoleDiscriminator[keyof typeof RoleDiscriminator];
+
+
+/**
  * Data for request to delete multiple roles by ID.
  * @export
  * @interface RolesBatchDeleteRolesRequest
@@ -1068,10 +1819,10 @@ export interface RolesCreateOrUpdateRoleRequest {
     'description'?: string;
     /**
      * List of permissions to assign to this role
-     * @type {Array<Permission>}
+     * @type {Array<PermissionWrite>}
      * @memberof RolesCreateOrUpdateRoleRequest
      */
-    'permissions': Array<Permission>;
+    'permissions': Array<PermissionWrite>;
 }
 /**
  *
@@ -1152,50 +1903,6 @@ export interface WorkspacesBasicWorkspace {
 /**
  *
  * @export
- * @interface WorkspacesCreate400Response
- */
-export interface WorkspacesCreate400Response {
-    /**
-     *
-     * @type {ProblemsProblemType}
-     * @memberof WorkspacesCreate400Response
-     */
-    'type': ProblemsProblemType;
-    /**
-     *
-     * @type {number}
-     * @memberof WorkspacesCreate400Response
-     */
-    'status'?: WorkspacesCreate400ResponseStatusEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesCreate400Response
-     */
-    'title': string;
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesCreate400Response
-     */
-    'detail': string;
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesCreate400Response
-     */
-    'instance'?: string;
-}
-
-export const WorkspacesCreate400ResponseStatusEnum = {
-    NUMBER_400: 400
-} as const;
-
-export type WorkspacesCreate400ResponseStatusEnum = typeof WorkspacesCreate400ResponseStatusEnum[keyof typeof WorkspacesCreate400ResponseStatusEnum];
-
-/**
- *
- * @export
  * @interface WorkspacesCreateWorkspaceRequest
  */
 export interface WorkspacesCreateWorkspaceRequest {
@@ -1272,46 +1979,9 @@ export interface WorkspacesCreateWorkspaceResponse {
 /**
  *
  * @export
- * @interface WorkspacesDelete400Response
+ * @type WorkspacesDelete400Response
  */
-export interface WorkspacesDelete400Response {
-    /**
-     *
-     * @type {ProblemsProblemType}
-     * @memberof WorkspacesDelete400Response
-     */
-    'type': ProblemsProblemType;
-    /**
-     *
-     * @type {number}
-     * @memberof WorkspacesDelete400Response
-     */
-    'status'?: WorkspacesDelete400ResponseStatusEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesDelete400Response
-     */
-    'title': string;
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesDelete400Response
-     */
-    'detail': string;
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesDelete400Response
-     */
-    'instance'?: string;
-}
-
-export const WorkspacesDelete400ResponseStatusEnum = {
-    NUMBER_400: 400
-} as const;
-
-export type WorkspacesDelete400ResponseStatusEnum = typeof WorkspacesDelete400ResponseStatusEnum[keyof typeof WorkspacesDelete400ResponseStatusEnum];
+export type WorkspacesDelete400Response = ProblemsProblem400 | ProblemsProblem400ProtectedObject | ProblemsWorkspaceProblem400WorkspaceNotEmpty;
 
 /**
  *
@@ -1344,25 +2014,6 @@ export interface WorkspacesMoveWorkspaceResponse {
      * @memberof WorkspacesMoveWorkspaceResponse
      */
     'parent_id': string;
-}
-/**
- *
- * @export
- * @interface WorkspacesPagination
- */
-export interface WorkspacesPagination {
-    /**
-     *
-     * @type {OffsetPaginationMeta}
-     * @memberof WorkspacesPagination
-     */
-    'meta': OffsetPaginationMeta;
-    /**
-     *
-     * @type {OffsetPaginationLinks}
-     * @memberof WorkspacesPagination
-     */
-    'links': OffsetPaginationLinks;
 }
 /**
  *
@@ -1437,53 +2088,9 @@ export interface WorkspacesPatchWorkspaceResponse {
 /**
  *
  * @export
- * @interface WorkspacesRead200Response
+ * @type WorkspacesRead200Response
  */
-export interface WorkspacesRead200Response {
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'id': string;
-    /**
-     *
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'parent_id'?: string;
-    /**
-     *
-     * @type {WorkspacesWorkspaceTypes}
-     * @memberof WorkspacesRead200Response
-     */
-    'type': WorkspacesWorkspaceTypes;
-    /**
-     * Workspace A
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'name': string;
-    /**
-     * Description of Workspace A
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'description'?: string;
-    /**
-     * 2019-01-21T17:32:28Z
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'created': string;
-    /**
-     * 2019-01-21T17:32:28Z
-     * @type {string}
-     * @memberof WorkspacesRead200Response
-     */
-    'modified': string;
-}
-
+export type WorkspacesRead200Response = WorkspacesReadWorkspaceResponse | WorkspacesReadWorkspaceWithAncestryResponse;
 
 /**
  *
@@ -1769,6 +2376,43 @@ export interface WorkspacesWorkspaceListResponse {
      * @memberof WorkspacesWorkspaceListResponse
      */
     'data': Array<WorkspacesWorkspace>;
+}
+/**
+ *
+ * @export
+ * @interface WorkspacesWorkspaceQueryRequest
+ */
+export interface WorkspacesWorkspaceQueryRequest {
+    /**
+     * List of workspace UUIDs to filter by.
+     * @type {Array<string>}
+     * @memberof WorkspacesWorkspaceQueryRequest
+     */
+    'ids': Array<string>;
+    /**
+     * Filter by workspace type. Supports comma-separated values (e.g. standard,ungrouped-hosts). Defaults to standard when ids are provided without explicit type.
+     * @type {string}
+     * @memberof WorkspacesWorkspaceQueryRequest
+     */
+    'type'?: string;
+    /**
+     * Filter by workspace name. Case-insensitive substring match by default; use * for glob patterns.
+     * @type {string}
+     * @memberof WorkspacesWorkspaceQueryRequest
+     */
+    'name'?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof WorkspacesWorkspaceQueryRequest
+     */
+    'parent_id'?: string;
+    /**
+     * Include ancestor and fallback workspaces in the response.
+     * @type {boolean}
+     * @memberof WorkspacesWorkspaceQueryRequest
+     */
+    'with_ancestry'?: boolean;
 }
 /**
  *

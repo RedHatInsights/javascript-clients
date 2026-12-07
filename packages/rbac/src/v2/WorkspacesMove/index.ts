@@ -1,14 +1,10 @@
-// @ts-ignore
 import type { AxiosPromise, AxiosInstance, AxiosRequestConfig, Method } from 'axios';
-// @ts-ignore
-import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/dist/common';
-// @ts-ignore
-import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/dist/base';
-import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/dist/configuration';
+import { COLLECTION_FORMATS, RequiredError, AuthTypeEnum, DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '@redhat-cloud-services/javascript-clients-shared/common';
+import type { RequestArgs } from '@redhat-cloud-services/javascript-clients-shared/common';
+import { BaseAPI } from '@redhat-cloud-services/javascript-clients-shared/base';
+import { Configuration } from '@redhat-cloud-services/javascript-clients-shared/configuration';
 
-// @ts-ignore
-import type { ProblemsProblem400, ProblemsProblem401, ProblemsProblem403, ProblemsProblem404, ProblemsProblem500, WorkspacesMoveWorkspaceRequest, WorkspacesMoveWorkspaceResponse } from '../types';
+import type { GroupsDestroy400Response, ProblemsProblem401, ProblemsProblem403, ProblemsProblem404, ProblemsProblem500, WorkspacesMoveWorkspaceRequest, WorkspacesMoveWorkspaceResponse } from '../types';
 
 
 export type WorkspacesMoveParams = {
@@ -43,7 +39,7 @@ const isWorkspacesMoveObjectParams = (params: [WorkspacesMoveParams] | unknown[]
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const workspacesMoveParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesMoveParams] | [string, WorkspacesMoveWorkspaceRequest, AxiosRequestConfig])) => {
+export const workspacesMoveParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([WorkspacesMoveParams] | [string, WorkspacesMoveWorkspaceRequest, AxiosRequestConfig?])) => {
     const params = isWorkspacesMoveObjectParams(config) ? config[0] : ['id', 'workspacesMoveWorkspaceRequest', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as WorkspacesMoveParams;
     const { id, workspacesMoveWorkspaceRequest, options = {} } = params;
     const localVarPath = `/workspaces/{id}/move/`
