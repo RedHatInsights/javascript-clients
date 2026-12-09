@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   install:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,7 +30,7 @@ jobs:
         run: npm ci
   lint:
     needs: [install]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,7 +39,7 @@ jobs:
       - uses: './.github/actions/setup-environment'
       - uses: './.github/actions/lint'
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [install]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,7 +49,7 @@ jobs:
       - uses: './.github/actions/setup-environment'
       - uses: './.github/actions/test-unit'
   commitlint:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [install]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -68,7 +68,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: npx commitlint --from ${{ github.event.pull_request.head.sha }}~${{ github.event.pull_request.commits }} --to ${{ github.event.pull_request.head.sha }} --verbose
   integration:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [install]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,7 +78,7 @@ jobs:
       - uses: './.github/actions/setup-environment'
       - uses: './.github/actions/test-integration'
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [install]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -94,7 +94,7 @@ jobs:
           NX_SKIP_NX_CACHE: true
         run: npx nx affected -t build --exclude=@redhat-cloud-services/CLIENTNAME-client
   release:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [install, lint, test, commitlint, build]
     # Only run on push to main branch (never on PRs, workflow_dispatch, etc.)
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
