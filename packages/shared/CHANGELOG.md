@@ -1,3 +1,9 @@
+## 2.0.23 (2026-12-14)
+
+### 🩹 Fixes
+
+- **deps:** update dependency axios to ^1.22.0 ([#682](https://github.com/RedHatInsights/javascript-clients/pull/682))
+
 ## 2.0.22 (2026-11-12)
 
 ### 🩹 Fixes

@@ -1,3 +1,7 @@
+## 1.1.14 (2026-12-14)
+
+This was a version bump only for @redhat-cloud-services/build-utils to align it with other projects, there were no code changes.
+
 ## 1.1.13 (2026-11-12)
 
 ### 🩹 Fixes

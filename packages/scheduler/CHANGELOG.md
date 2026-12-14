@@ -1,3 +1,13 @@
+## 1.1.8 (2026-12-14)
+
+### 🩹 Fixes
+
+- **deps:** update dependency axios to ^1.22.0 ([#682](https://github.com/RedHatInsights/javascript-clients/pull/682))
+
+### 🧱 Updated Dependencies
+
+- Updated @redhat-cloud-services/javascript-clients-shared to 2.0.23
+
 ## 1.1.7 (2026-11-12)
 
 ### 🩹 Fixes

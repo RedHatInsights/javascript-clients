@@ -1,6 +1,6 @@
 {
   "name": "@redhat-cloud-services/insights-client",
-  "version": "4.0.19",
+  "version": "4.0.20",
   "description": "",
   "main": "./index.js",
   "typings": "./index.d.ts",
