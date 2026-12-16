@@ -1,3 +1,13 @@
+## 4.0.8 (2026-12-16)
+
+### 🩹 Fixes
+
+- **release:** include dist when publishing shared and vulnerabilities ([6fe07a29](https://github.com/RedHatInsights/javascript-clients/commit/6fe07a29))
+
+### ❤️ Thank You
+
+- LightOfHeaven1994
+
 ## 4.0.7 (2026-12-14)
 
 ### 🩹 Fixes

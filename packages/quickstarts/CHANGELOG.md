@@ -1,3 +1,9 @@
+## 4.0.28 (2026-12-16)
+
+### 🧱 Updated Dependencies
+
+- Updated @redhat-cloud-services/javascript-clients-shared to 2.0.24
+
 ## 4.0.27 (2026-12-14)
 
 ### 🩹 Fixes
