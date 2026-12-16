@@ -67,7 +67,7 @@ See: Nx source `packages/nx/src/command-line/release/utils/semver.ts:44`
 
 Root `.npmignore` is copied into each package's `dist/` during build. Excludes tests, configs, docs, source maps, and OpenAPI files from published packages. Protected by CODEOWNERS.
 
-Packages publish from `{projectRoot}/dist` (see `nx-release-publish` in `project.json`).
+Most packages publish from `{projectRoot}/dist` (`nx-release-publish.packageRoot` in `project.json`). `@redhat-cloud-services/javascript-clients-shared` and `@redhat-cloud-services/vulnerabilities-client` publish from the package directory, because their `package.json` exports point at `./dist/*`. Those packages keep a package-level `.npmignore` so npm does not apply `.gitignore` and omit `dist`. Do not delete those files.
 
 To verify package contents before publish:
 

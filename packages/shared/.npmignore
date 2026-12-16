@@ -1,0 +1,6 @@
+# Required. This package is published from this directory, and package.json
+# resolves to ./dist. .gitignore ignores dist. Without this file, npm applies
+# that ignore and the release tarball has no build output.
+#
+# The repo-root .npmignore is copied into dist/ for packages published with
+# nx-release-publish packageRoot "{projectRoot}/dist". It does not apply here.
