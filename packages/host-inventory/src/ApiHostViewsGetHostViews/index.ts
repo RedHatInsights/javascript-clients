@@ -105,7 +105,7 @@ export type ApiHostViewsGetHostViewsParams = {
   */
   page?: number,
   /**
-  * Ordering field for host views. Accepts standard host columns or application metrics using `app:field` format. Use together with `order_how`. **Host fields:** `display_name`, `group_name`, `updated`, `operating_system`, `last_check_in` **App fields:** See `AppSortableFields` schema for the full list of available application sort fields (e.g. `vulnerability:critical_cves`, `advisor:recommendations`).
+  * Ordering field for host views. Accepts standard host columns or application metrics using `app:field` format. Use together with `order_how`. **Host fields:** `display_name`, `group_name`, `updated`, `operating_system`, `last_check_in`, `status` **App fields:** See `AppSortableFields` schema for the full list of available application sort fields (e.g. `vulnerability:critical_cves`, `advisor:recommendations`).
   * @type { ApiHostViewsGetHostViewsOrderByEnum }
   * @memberof ApiHostViewsGetHostViewsApi
   */
@@ -195,7 +195,7 @@ export type ApiHostViewsGetHostViewsParams = {
   */
   template?: ApiHostViewsGetHostViewsTemplateEnum,
   /**
-  * Filters hosts by Malware last scan result. Repeat the parameter for multiple values (last_scan_result=present&last_scan_result=not_scanned). Values are OR. present matches last_matches greater than 0. not_present matches a published Malware row with last_matches equal to 0. not_scanned matches hosts with no Malware data.
+  * Filters hosts by Malware last scan result. Repeat the parameter for multiple values (last_scan_result=present&last_scan_result=not_scanned). Values are OR. present matches hosts whose last scan matched. not_present matches hosts whose last scan did not match. not_scanned matches hosts with no Malware data. Malware rows with no recorded scan match none of these values.
   * @type { Array<ApiHostViewsGetHostViewsLastScanResultEnum> }
   * @memberof ApiHostViewsGetHostViewsApi
   */
@@ -212,6 +212,24 @@ export type ApiHostViewsGetHostViewsParams = {
   * @memberof ApiHostViewsGetHostViewsApi
   */
   lastScanEnd?: string,
+  /**
+  * Filters hosts by Compliance policy assignment. Repeat the parameter for multiple values (policy_assignment=assigned&policy_assignment=not_assigned). Values are OR. assigned matches a Compliance row whose policies list has at least one policy. not_assigned matches a Compliance row whose policies value is an empty list. A host with no Compliance data matches neither value.
+  * @type { Array<ApiHostViewsGetHostViewsPolicyAssignmentEnum> }
+  * @memberof ApiHostViewsGetHostViewsApi
+  */
+  policyAssignment?: Array<ApiHostViewsGetHostViewsPolicyAssignmentEnum>,
+  /**
+  * Only show hosts whose Compliance last_scan is at or after this time. A host with no last_scan matches neither bound.
+  * @type { string }
+  * @memberof ApiHostViewsGetHostViewsApi
+  */
+  complianceLastScanStart?: string,
+  /**
+  * Only show hosts whose Compliance last_scan is at or before this time. A host with no last_scan matches neither bound.
+  * @type { string }
+  * @memberof ApiHostViewsGetHostViewsApi
+  */
+  complianceLastScanEnd?: string,
   options?: AxiosRequestConfig
 }
 /**
@@ -237,6 +255,7 @@ export const ApiHostViewsGetHostViewsOrderByEnum = {
     Updated: 'updated',
     OperatingSystem: 'operating_system',
     LastCheckIn: 'last_check_in',
+    Status: 'status',
     Advisorrecommendations: 'advisor:recommendations',
     Advisorincidents: 'advisor:incidents',
     Advisorcritical: 'advisor:critical',
@@ -402,6 +421,15 @@ export const ApiHostViewsGetHostViewsLastScanResultEnum = {
     NotScanned: 'not_scanned'
 } as const;
 export type ApiHostViewsGetHostViewsLastScanResultEnum = typeof ApiHostViewsGetHostViewsLastScanResultEnum[keyof typeof ApiHostViewsGetHostViewsLastScanResultEnum];
+/**
+  * @export
+  * @enum {string}
+  */
+export const ApiHostViewsGetHostViewsPolicyAssignmentEnum = {
+    Assigned: 'assigned',
+    NotAssigned: 'not_assigned'
+} as const;
+export type ApiHostViewsGetHostViewsPolicyAssignmentEnum = typeof ApiHostViewsGetHostViewsPolicyAssignmentEnum[keyof typeof ApiHostViewsGetHostViewsPolicyAssignmentEnum];
 
 export type ApiHostViewsGetHostViewsReturnType = HostViewQueryOutput;
 
@@ -419,9 +447,9 @@ const isApiHostViewsGetHostViewsObjectParams = (params: [ApiHostViewsGetHostView
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
 */
-export const apiHostViewsGetHostViewsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ApiHostViewsGetHostViewsParams] | [string, string, string, string, string, string, ApiHostViewsGetHostViewsProviderTypeEnum, string, string, string, string, Array<string>, Array<string>, string, number, number, ApiHostViewsGetHostViewsOrderByEnum, string, Array<ApiHostViewsGetHostViewsStalenessEnum>, Array<string>, Array<ApiHostViewsGetHostViewsRegisteredWithEnum>, Array<ApiHostViewsGetHostViewsSystemTypeEnum>, { [key: string]: HostViewCombinedFilterValue; }, HostViewCombinedFields, Array<ApiHostViewsGetHostViewsRecommendationSeverityEnum>, Array<ApiHostViewsGetHostViewsIncidentStatusEnum>, Array<ApiHostViewsGetHostViewsCveSeverityEnum>, Array<ApiHostViewsGetHostViewsKnownExploitEnum>, Array<ApiHostViewsGetHostViewsSecurityRuleEnum>, Array<ApiHostViewsGetHostViewsInstallableAdvisoryTypeEnum>, ApiHostViewsGetHostViewsTemplateEnum, Array<ApiHostViewsGetHostViewsLastScanResultEnum>, string, string, AxiosRequestConfig])) => {
-    const params = isApiHostViewsGetHostViewsObjectParams(config) ? config[0] : ['displayName', 'fqdn', 'hostnameOrId', 'insightsId', 'subscriptionManagerId', 'providerId', 'providerType', 'updatedStart', 'updatedEnd', 'lastCheckInStart', 'lastCheckInEnd', 'workspaceName', 'workspaceId', 'branchId', 'perPage', 'page', 'orderBy', 'orderHow', 'staleness', 'tags', 'registeredWith', 'systemType', 'filter', 'fields', 'recommendationSeverity', 'incidentStatus', 'cveSeverity', 'knownExploit', 'securityRule', 'installableAdvisoryType', 'template', 'lastScanResult', 'lastScanStart', 'lastScanEnd', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as ApiHostViewsGetHostViewsParams;
-    const { displayName, fqdn, hostnameOrId, insightsId, subscriptionManagerId, providerId, providerType, updatedStart, updatedEnd, lastCheckInStart, lastCheckInEnd, workspaceName, workspaceId, branchId, perPage, page, orderBy, orderHow, staleness, tags, registeredWith, systemType, filter, fields, recommendationSeverity, incidentStatus, cveSeverity, knownExploit, securityRule, installableAdvisoryType, template, lastScanResult, lastScanStart, lastScanEnd, options = {} } = params;
+export const apiHostViewsGetHostViewsParamCreator = async (sendRequest: BaseAPI["sendRequest"], ...config: ([ApiHostViewsGetHostViewsParams] | [string, string, string, string, string, string, ApiHostViewsGetHostViewsProviderTypeEnum, string, string, string, string, Array<string>, Array<string>, string, number, number, ApiHostViewsGetHostViewsOrderByEnum, string, Array<ApiHostViewsGetHostViewsStalenessEnum>, Array<string>, Array<ApiHostViewsGetHostViewsRegisteredWithEnum>, Array<ApiHostViewsGetHostViewsSystemTypeEnum>, { [key: string]: HostViewCombinedFilterValue; }, HostViewCombinedFields, Array<ApiHostViewsGetHostViewsRecommendationSeverityEnum>, Array<ApiHostViewsGetHostViewsIncidentStatusEnum>, Array<ApiHostViewsGetHostViewsCveSeverityEnum>, Array<ApiHostViewsGetHostViewsKnownExploitEnum>, Array<ApiHostViewsGetHostViewsSecurityRuleEnum>, Array<ApiHostViewsGetHostViewsInstallableAdvisoryTypeEnum>, ApiHostViewsGetHostViewsTemplateEnum, Array<ApiHostViewsGetHostViewsLastScanResultEnum>, string, string, Array<ApiHostViewsGetHostViewsPolicyAssignmentEnum>, string, string, AxiosRequestConfig])) => {
+    const params = isApiHostViewsGetHostViewsObjectParams(config) ? config[0] : ['displayName', 'fqdn', 'hostnameOrId', 'insightsId', 'subscriptionManagerId', 'providerId', 'providerType', 'updatedStart', 'updatedEnd', 'lastCheckInStart', 'lastCheckInEnd', 'workspaceName', 'workspaceId', 'branchId', 'perPage', 'page', 'orderBy', 'orderHow', 'staleness', 'tags', 'registeredWith', 'systemType', 'filter', 'fields', 'recommendationSeverity', 'incidentStatus', 'cveSeverity', 'knownExploit', 'securityRule', 'installableAdvisoryType', 'template', 'lastScanResult', 'lastScanStart', 'lastScanEnd', 'policyAssignment', 'complianceLastScanStart', 'complianceLastScanEnd', 'options'].reduce((acc, curr, index) => ({ ...acc, [curr]: config[index] }), {}) as ApiHostViewsGetHostViewsParams;
+    const { displayName, fqdn, hostnameOrId, insightsId, subscriptionManagerId, providerId, providerType, updatedStart, updatedEnd, lastCheckInStart, lastCheckInEnd, workspaceName, workspaceId, branchId, perPage, page, orderBy, orderHow, staleness, tags, registeredWith, systemType, filter, fields, recommendationSeverity, incidentStatus, cveSeverity, knownExploit, securityRule, installableAdvisoryType, template, lastScanResult, lastScanStart, lastScanEnd, policyAssignment, complianceLastScanStart, complianceLastScanEnd, options = {} } = params;
     const localVarPath = `/beta/hosts-view`;
     // use dummy base URL string because the URL constructor only accepts absolute URLs.
     const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -575,6 +603,22 @@ export const apiHostViewsGetHostViewsParamCreator = async (sendRequest: BaseAPI[
         localVarQueryParameter['last_scan_end'] = (lastScanEnd as any instanceof Date) ?
             (lastScanEnd as any).toISOString() :
             lastScanEnd;
+    }
+
+    if (policyAssignment) {
+        localVarQueryParameter['policy_assignment'] = policyAssignment;
+    }
+
+    if (complianceLastScanStart !== undefined) {
+        localVarQueryParameter['compliance_last_scan_start'] = (complianceLastScanStart as any instanceof Date) ?
+            (complianceLastScanStart as any).toISOString() :
+            complianceLastScanStart;
+    }
+
+    if (complianceLastScanEnd !== undefined) {
+        localVarQueryParameter['compliance_last_scan_end'] = (complianceLastScanEnd as any instanceof Date) ?
+            (complianceLastScanEnd as any).toISOString() :
+            complianceLastScanEnd;
     }
 
 

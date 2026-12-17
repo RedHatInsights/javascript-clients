@@ -61,7 +61,8 @@ export const ApiHostGetHostSystemProfileByIdOrderByEnum = {
     GroupName: 'group_name',
     Updated: 'updated',
     OperatingSystem: 'operating_system',
-    LastCheckIn: 'last_check_in'
+    LastCheckIn: 'last_check_in',
+    Status: 'status'
 } as const;
 export type ApiHostGetHostSystemProfileByIdOrderByEnum = typeof ApiHostGetHostSystemProfileByIdOrderByEnum[keyof typeof ApiHostGetHostSystemProfileByIdOrderByEnum];
 
