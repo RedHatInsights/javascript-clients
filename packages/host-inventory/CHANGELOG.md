@@ -1,3 +1,17 @@
+# 9.0.0 (2026-12-17)
+
+### 🚀 Features
+
+- ⚠️  **@redhat-cloud-services/host-inventory-client:** add compliance filters for inventory views ([66357f5a](https://github.com/RedHatInsights/javascript-clients/commit/66357f5a))
+
+### ⚠️  Breaking Changes
+
+- **@redhat-cloud-services/host-inventory-client:** add compliance filters for inventory views  ([66357f5a](https://github.com/RedHatInsights/javascript-clients/commit/66357f5a))
+
+### ❤️ Thank You
+
+- Zhamilya Abikenova
+
 ## 8.4.2 (2026-12-16)
 
 ### 🧱 Updated Dependencies
