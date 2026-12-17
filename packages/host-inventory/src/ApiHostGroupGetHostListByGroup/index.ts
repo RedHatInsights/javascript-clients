@@ -103,7 +103,8 @@ export const ApiHostGroupGetHostListByGroupOrderByEnum = {
     GroupName: 'group_name',
     Updated: 'updated',
     OperatingSystem: 'operating_system',
-    LastCheckIn: 'last_check_in'
+    LastCheckIn: 'last_check_in',
+    Status: 'status'
 } as const;
 export type ApiHostGroupGetHostListByGroupOrderByEnum = typeof ApiHostGroupGetHostListByGroupOrderByEnum[keyof typeof ApiHostGroupGetHostListByGroupOrderByEnum];
 /**

@@ -711,7 +711,7 @@ export interface HostFilters {
      */
     'template'?: HostFiltersTemplateEnum;
     /**
-     * Filter by Malware last scan result. Values are OR. present matches last_matches greater than 0. not_present matches a published row with last_matches equal to 0. not_scanned matches hosts with no Malware data.
+     * Filter by Malware last scan result. Values are OR. present matches hosts whose last scan matched. not_present matches hosts whose last scan did not match. not_scanned matches hosts with no Malware data. Malware rows with no recorded scan match none of these values.
      * @type {Array<string>}
      * @memberof HostFilters
      */
@@ -728,6 +728,24 @@ export interface HostFilters {
      * @memberof HostFilters
      */
     'last_scan_end'?: string;
+    /**
+     * Filter by Compliance policy assignment. Values are OR. assigned matches a policies list with at least one policy. not_assigned matches a policies value of []. A host with no Compliance data matches neither.
+     * @type {Array<string>}
+     * @memberof HostFilters
+     */
+    'policy_assignment'?: Array<HostFiltersPolicyAssignmentEnum>;
+    /**
+     * Only show hosts whose Compliance last_scan is at or after this time.
+     * @type {string}
+     * @memberof HostFilters
+     */
+    'compliance_last_scan_start'?: string;
+    /**
+     * Only show hosts whose Compliance last_scan is at or before this time.
+     * @type {string}
+     * @memberof HostFilters
+     */
+    'compliance_last_scan_end'?: string;
 }
 
 export const HostFiltersStalenessEnum = {
@@ -807,6 +825,12 @@ export const HostFiltersLastScanResultEnum = {
 } as const;
 
 export type HostFiltersLastScanResultEnum = typeof HostFiltersLastScanResultEnum[keyof typeof HostFiltersLastScanResultEnum];
+export const HostFiltersPolicyAssignmentEnum = {
+    Assigned: 'assigned',
+    NotAssigned: 'not_assigned'
+} as const;
+
+export type HostFiltersPolicyAssignmentEnum = typeof HostFiltersPolicyAssignmentEnum[keyof typeof HostFiltersPolicyAssignmentEnum];
 
 /**
  * A single Host ID that belongs to a host.
